@@ -2134,3 +2134,40 @@ html[data-site="business"] .mm-btn { padding-left: 18px !important; padding-righ
   .hero-stack .hero-cta, html[lang="en"] .hero-stack .hero-cta { width: max-content !important; max-width: 100% !important; grid-template-columns: 1fr 1fr; justify-content: center; }
   html[data-site="business"] .hero-stack .hero-cta a { padding-left: 14px !important; padding-right: 14px !important; }
 }
+
+/* Business hero at full width: on wide screens (where the page normally sits in a 1320px frame) the hero's background runs the full width of the window, edge to edge,
+   while its text and numbers stay centred in the same column as before. */
+@media (min-width: 1200px) {
+  html[data-site="business"] main { overflow-x: visible !important; }
+  html[data-site="business"] body { overflow-x: clip; }
+  html[data-site="business"] .hero-section { width: 100vw !important; margin-left: calc(50% - 50vw); background: var(--bg); }
+}
+
+/* ── Type for navigation and buttons, one scale for the whole site ──
+   navigation links: 13px, medium weight, almost no tracking (they were 11px, semibold and wide)
+   buttons: 12.5px, medium weight, small capitals with a little tracking (they were semibold) */
+html[data-site="business"] .nav-links .nav-link-anim { font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0.01em !important; padding: 7px 13px !important; }
+html[data-site="business"] :is(.btn-primary, .btn-white, .btn-cta, .btn-ticks, .nav-cta, .hero-ghost, .mm-btn, .footer-cta a, .midcta-inner a, .bw-more, .addons-toggle) { font-weight: 500 !important; }
+html[data-site="business"] :is(.nav-cta, .btn-cta, .mm-btn, .footer-cta a, .midcta-inner a) { font-size: 12.5px !important; letter-spacing: 0.06em !important; }
+html[data-site="business"] .hero-stack .hero-cta a { font-weight: 500 !important; }
+.pp-btn { font-weight: 500 !important; }
+
+/* Business top bar at full width (tablet and desktop): the bar (its white ground and its bottom line) spans the whole window with no side lines, while the name, the links and Contact me stay in the same centred column as the page */
+@media (min-width: 769px) {
+  html[data-site="business"] .site-nav-bar { max-width: none !important; width: 100% !important; border-left: 0 !important; border-right: 0 !important;
+    padding-left: max(28px, calc((100% - 1240px) / 2)) !important; padding-right: max(8px, calc((100% - 1240px) / 2)) !important; }
+}
+
+/* Hero cloud on wide screens: a little stronger and a little quicker, so the slow drift reads on a large hero */
+@keyframes heroCloudWide { 0% { transform: translate3d(-7%, 0, 0) scale(1.03); } 100% { transform: translate3d(7%, 2%, 0) scale(1.1); } }
+@media (min-width: 900px) {
+  .hero-section::before { opacity: 0.4; height: 70%; animation: heroCloudWide 55s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-section::before { animation: none !important; } }
+
+/* Business hero on wide screens: a larger headline (and slightly larger text under it). The block width follows the headline size, so the text and buttons stay in the headline's width. */
+@media (min-width: 901px) {
+  .hero-section { --hh: clamp(40px, 5vw, 76px); }
+  html[data-site="business"] .hero-headline { font-size: clamp(40px, 5vw, 76px) !important; line-height: 1.04 !important; }
+  .hero-stack .hero-subtitle, .hero-subtitle { font-size: clamp(16px, 1.2vw, 19px) !important; }
+}
