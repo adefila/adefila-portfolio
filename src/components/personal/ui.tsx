@@ -2,11 +2,11 @@
 import { useId, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown2, ArrowUp3 } from "iconsax-react";
+import { ChevronDown, ArrowUpRight } from "@carbon/icons-react";
 
 // Small pieces shared by the personal site: a block that settles in as it enters the screen, a button whose label rolls on hover,
 // and an index list where a dot glides to the row you are on while the other rows step back. All motion is springs from
-// framer-motion, so it eases in and out instead of snapping. Icons are the "Broken" style of the Iconsax set.
+// framer-motion, so it eases in and out instead of snapping. Icons are IBM Carbon: sharp-cornered and geometric.
 const EASE = [0.2, 0.7, 0.2, 1] as const;
 
 export function Reveal({ children, delay = 0, id, className, now = false }: { children: ReactNode; delay?: number; id?: string; className?: string; now?: boolean }) {
@@ -72,22 +72,22 @@ export function IndexList({ rows }: { rows: Row[] }) {
         const isOpen = open === r.key;
         const inner = (
           <>
-            <span className="pp-t">
+            <motion.span className="pp-t" animate={{ x: on && (r.href || r.detail) ? 2 : 0 }} transition={{ type: "spring", stiffness: 380, damping: 30 }}>
               {r.title}
               {r.note && <em>{r.note}</em>}
               {r.badge && <b className="pp-badge">{r.badge}</b>}
               {r.href && (
                 <motion.span className="pp-go" aria-hidden="true" initial={false} animate={{ opacity: on ? 1 : 0, x: on ? 0 : -6, y: on ? 0 : 4 }} transition={{ type: "spring", stiffness: 380, damping: 30 }}>
-                  <ArrowUp3 size={14} variant="Broken" color="currentColor" style={{ transform: "rotate(45deg)" }} />
+                  <ArrowUpRight size={14} />
                 </motion.span>
               )}
-            </span>
+            </motion.span>
             <span className="pp-d" style={{ color: on || isOpen ? "var(--fg)" : undefined }}>
               {r.right}
               {!r.detail && <span className="pp-chev pp-chev-empty" aria-hidden="true" />}
               {r.detail && (
                 <motion.span className="pp-chev" aria-hidden="true" animate={{ rotate: isOpen ? 180 : 0 }} transition={{ type: "spring", stiffness: 360, damping: 28 }}>
-                  <ArrowDown2 size={14} variant="Broken" color="currentColor" />
+                  <ChevronDown size={14} />
                 </motion.span>
               )}
             </span>
@@ -167,12 +167,16 @@ export function IndexList({ rows }: { rows: Row[] }) {
 }
 
 export const PP_CSS = `
-  .pp-btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; font-family: var(--font-inter); font-weight: 600; font-size: 13px; line-height: 1; text-decoration: none; letter-spacing: 0.06em; }
+  .pp-btn { display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 22px; font-family: var(--font-inter); font-weight: 600; font-size: 13px; line-height: 1; text-decoration: none; letter-spacing: 0.06em; }
   .pp-sec { color: var(--fg); background: transparent; border: 0.8px solid var(--line); transition: border-color 0.3s ease; }
   .pp-sec:hover, .pp-sec:focus-visible { border-color: var(--fg); }
   .pp-roll { position: relative; display: inline-block; overflow: hidden; line-height: 1.25; }
   .pp-roll-b { position: absolute; left: 0; top: 0; }
-  .pp-ico { display: inline-flex; }
+  /* the icon sits in a fixed 20px box so every button gets the same weight and spacing (Carbon draws its glyph inside a 32 grid, so 16px looked small) */
+  .pp-ico { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: none; }
+  .pp-ico svg { width: 20px; height: 20px; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .pp-btn:hover .pp-ico svg, .pp-btn:focus-visible .pp-ico svg { transform: translateX(2px); }
+  .pp-btn[download]:hover .pp-ico svg, .pp-btn[download]:focus-visible .pp-ico svg { transform: translateY(2px); }
 
   .pp-list { list-style: none; margin: 0; padding: 0; }
   .pp-list li { position: relative; }

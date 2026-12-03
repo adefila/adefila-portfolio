@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUp3 } from "iconsax-react";
+import { ArrowUpRight } from "@carbon/icons-react";
 
 // Project cards: a desktop capture of the live site, with the title set over a progressive blur at the foot of the picture.
 // Ten blur layers, each stronger than the last and each revealed a little lower, so the softening has no visible steps; the layers
@@ -68,7 +68,7 @@ export default function ProjectCards({ cards }: { cards: Card[] }) {
               </div>
               {c.href && (
                 <motion.span className="pc-go" aria-hidden="true" initial={{ opacity: 0.55, x: 0, y: 0 }} whileHover={{ opacity: 1, x: 2, y: -2 }} transition={{ type: "spring", stiffness: 400, damping: 28 }}>
-                  <ArrowUp3 size={20} variant="Broken" color="currentColor" style={{ transform: "rotate(45deg)" }} />
+                  <ArrowUpRight size={20} />
                 </motion.span>
               )}
             </div>

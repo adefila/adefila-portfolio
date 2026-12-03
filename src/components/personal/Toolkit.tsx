@@ -30,9 +30,11 @@ const CSS = `
   .tk-row { display: flex; flex-wrap: nowrap; align-items: center; padding-left: 3px; }
   .tk-row .about-term { display: block; position: relative; margin-left: -10px; }
   .tk-row .about-term:first-child { margin-left: 0; }
-  .tk-row .about-term { transition: opacity 0.25s ease; }
-  .tk-row:hover .about-term { opacity: 0.4; }
-  .tk-row .about-term:hover, .tk-row .about-term:focus-within { z-index: 5; opacity: 1; }
+  /* a slow ease in and a slower one out, so sweeping along the row never snaps: the others settle back a little, the one under the cursor rises a touch */
+  .tk-row .about-term { transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+  .tk-row:hover .about-term { opacity: 0.55; }
+  .tk-row .about-term:hover, .tk-row .about-term:focus-within { z-index: 5; opacity: 1; transform: translateY(-3px); transition-duration: 0.4s; }
+  @media (prefers-reduced-motion: reduce) { .tk-row .about-term { transition: opacity 0.2s ease; } .tk-row .about-term:hover, .tk-row .about-term:focus-within { transform: none; } }
   .tk-row .about-term-text { display: block; border-bottom: 0; line-height: 0; border-radius: 50%; }
   .tk-logo { display: block; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; line-height: 0; box-shadow: 0 0 0 2px var(--bg); }
   .tk-logo img { width: 100%; height: 100%; display: block; object-fit: cover; }
@@ -48,7 +50,7 @@ export default function Toolkit() {
         <p>What I work in</p>
         <div className="tk-row" aria-label="Tools I work in">
           {TOOLS.map((t) => (
-            <Term key={t.slug} tip={<><b>{t.name}</b><span>{t.stage}</span></>}>
+            <Term soft key={t.slug} tip={<><b>{t.name}</b><span>{t.stage}</span></>}>
               <span className="tk-logo"><Image src={`/tools/${t.slug}.svg`} alt={t.name} width={38} height={38} unoptimized /></span>
             </Term>
           ))}
@@ -62,7 +64,7 @@ export default function Toolkit() {
             const linked = p.href !== "#";
             const logo = <Image src={p.logo} alt={p.name} width={38} height={38} unoptimized />;
             return (
-              <Term key={p.name} tip={(
+              <Term soft key={p.name} tip={(
                 <>
                   <b>{p.name}</b>
                   <span>{[p.label, ...p.stack].join(" · ")}</span>

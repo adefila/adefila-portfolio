@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Gallery from "@/components/personal/Gallery";
-import { ArrowUp3, DocumentDownload, Sms } from "iconsax-react";
+import { ArrowUpRight, Download, Email } from "@carbon/icons-react";
+import { CopyEmail, LocalTime, MICRO_CSS, ScrollProgress } from "./Micro";
 import Toolkit from "@/components/personal/Toolkit";
 import { ROLES } from "@/components/personal/Experience";
 import { Btn, IndexList, PP_CSS, Reveal } from "@/components/personal/ui";
@@ -137,11 +138,11 @@ const CSS = `
   .pp-strip-list { list-style: none; margin: 0; padding: 0; }
   .pp-strip-list a { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 9px 0; font-family: var(--font-inter); font-size: 15px; color: #fff; text-decoration: none; transition: opacity 0.3s ease; }
   .pp-strip-list span { color: rgba(255, 255, 255, 0.88); font-size: 14px; }
-  .pp-strip-list em { font-style: normal; overflow-wrap: anywhere; }
+  .pp-strip-list em { font-style: normal; overflow-wrap: break-word; }
   .pp-strip-list svg { align-self: center; opacity: 0.6; transition: transform 0.3s ease, opacity 0.3s ease; }
   .pp-strip-list:hover a { opacity: 0.55; }
   .pp-strip-list a:hover { opacity: 1; }
-  .pp-strip-list a:hover svg { opacity: 1; transform: translate(2px, -2px) rotate(45deg) !important; }
+  .pp-strip-list a:hover svg { opacity: 1; transform: translate(2px, -2px) !important; }
   .pp-strip-foot { max-width: 720px; margin: 64px auto 0; font-family: var(--font-inter); font-size: 13px; color: rgba(255, 255, 255, 0.9); }
   @media (max-width: 760px) { .pp-strip-in { grid-template-columns: 1fr; } }
   @media (max-width: 640px) { .pp { padding-top: 112px; } .pp-block { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 44px; } }
@@ -180,6 +181,8 @@ export default function PersonalPage() {
     <section id="hero" className="pp">
       <style>{CSS}</style>
       <style>{PP_CSS}</style>
+      <style>{MICRO_CSS}</style>
+      <ScrollProgress />
       <div className="pp-col">
         <Reveal now><h1>Product designer who ships in code.</h1></Reveal>
         <Reveal now delay={0.08}>
@@ -195,8 +198,8 @@ export default function PersonalPage() {
         </Reveal>
         <Reveal now delay={0.16}>
           <div className="pp-cta">
-            <Btn primary download href="/samuel-adefila-cv.pdf" label="Download CV" icon={<DocumentDownload size={16} variant="Broken" color="currentColor" />} />
-            <Btn href="mailto:samuel@adefilasamuel.com" label="Email me" icon={<Sms size={16} variant="Broken" color="currentColor" />} />
+            <Btn primary download href="/samuel-adefila-cv.pdf" label="Download CV" icon={<Download size={16} />} />
+            <Btn href="mailto:samuel@adefilasamuel.com" label="Email me" icon={<Email size={16} />} />
           </div>
         </Reveal>
 
@@ -293,15 +296,17 @@ export default function PersonalPage() {
           <Reveal>
             <p className="pp-strip-h">Open to roles.</p>
             <p className="pp-strip-p">Remote, or relocating with visa sponsorship. Send me the role and I&rsquo;ll reply within 24 hours.</p>
+            <LocalTime />
           </Reveal>
           <Reveal delay={0.08}>
             <ul className="pp-strip-list">
               {contactRows.map((r) => (
                 <li key={r.key}>
                   <a href={r.href} {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                    <span>{r.title}</span><em>{r.note}</em>
-                    <ArrowUp3 size={16} variant="Broken" color="currentColor" style={{ transform: "rotate(45deg)" }} aria-hidden="true" />
+                    <span>{r.title}</span><em>{r.note?.replace("@", "@\u200b")}</em>
+                    <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
+                  {r.key === "mail" && <CopyEmail value="samuel@adefilasamuel.com" />}
                 </li>
               ))}
             </ul>

@@ -11,6 +11,7 @@
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
+    "@carbon/icons-react": "^11.93.0",
     "@next/third-parties": "^16.3.5",
     "@opennextjs/cloudflare": "1.20.18",
     "framer-motion": "^13.2.0",

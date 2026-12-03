@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 
 // A name inside a sentence that shows a small card on hover, on keyboard focus, or on a tap.
 // Used by the About text and the Work text.
-export default function Term({ children, tip, below = false }: { children: React.ReactNode; tip: React.ReactNode; below?: boolean }) {
+// soft: a gentler card (a plain ease, no blur or spring) for places where many small things are hovered one after another, like the toolkit.
+export default function Term({ children, tip, below = false, soft = false }: { children: React.ReactNode; tip: React.ReactNode; below?: boolean; soft?: boolean }) {
   const [open, setOpen] = useState(false);
   const [alignRight, setAlignRight] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
@@ -35,10 +36,10 @@ export default function Term({ children, tip, below = false }: { children: React
           <motion.span
             role="tooltip"
             className={cls}
-            initial={{ opacity: 0, y: below ? -6 : 6, filter: "blur(4px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: below ? -3 : 3, filter: "blur(2px)", transition: { duration: 0.12 } }}
-            transition={{ type: "spring", stiffness: 460, damping: 34 }}
+            initial={soft ? { opacity: 0, y: below ? -4 : 4 } : { opacity: 0, y: below ? -6 : 6, filter: "blur(4px)" }}
+            animate={soft ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={soft ? { opacity: 0, y: below ? -2 : 2, transition: { duration: 0.22, ease: "easeOut" } } : { opacity: 0, y: below ? -3 : 3, filter: "blur(2px)", transition: { duration: 0.12 } }}
+            transition={soft ? { duration: 0.38, ease: [0.22, 1, 0.36, 1] } : { type: "spring", stiffness: 460, damping: 34 }}
           >
             {tip}
           </motion.span>

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, MotionValue, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowLeft2, ArrowRight2, CloseSquare } from "iconsax-react";
+import { ChevronLeft, ChevronRight, Close } from "@carbon/icons-react";
 
 // The personal gallery: a calm grid that arrives with the page.
 //  - the photographs start as one small fanned stack and, as you scroll the gallery into view, spread out into their places in the grid
@@ -128,7 +128,7 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
             transition={{ duration: 0.3, ease: "easeOut" }}
             onClick={(e) => { if (e.target === e.currentTarget) setOpen(null); }}
           >
-            <button type="button" className="gl-btn gl-lb-close" onClick={() => setOpen(null)} aria-label="Close"><CloseSquare size={16} variant="Broken" color="currentColor" /></button>
+            <button type="button" className="gl-btn gl-lb-close" onClick={() => setOpen(null)} aria-label="Close"><Close size={16} /></button>
             <AnimatePresence mode="wait" initial={false}>
               <motion.figure
                 key={open}
@@ -143,8 +143,8 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
             </AnimatePresence>
             <div className="gl-lb-ui">
               <div className="gl-btns">
-                <button type="button" className="gl-btn" onClick={() => setOpen((i) => (i === null ? i : Math.max(0, i - 1)))} disabled={open === 0} aria-label="Previous photo"><ArrowLeft2 size={16} variant="Broken" color="currentColor" /></button>
-                <button type="button" className="gl-btn" onClick={() => setOpen((i) => (i === null ? i : Math.min(n - 1, i + 1)))} disabled={open === n - 1} aria-label="Next photo"><ArrowRight2 size={16} variant="Broken" color="currentColor" /></button>
+                <button type="button" className="gl-btn" onClick={() => setOpen((i) => (i === null ? i : Math.max(0, i - 1)))} disabled={open === 0} aria-label="Previous photo"><ChevronLeft size={16} /></button>
+                <button type="button" className="gl-btn" onClick={() => setOpen((i) => (i === null ? i : Math.min(n - 1, i + 1)))} disabled={open === n - 1} aria-label="Next photo"><ChevronRight size={16} /></button>
               </div>
               <span>{open + 1} / {n}</span>
             </div>

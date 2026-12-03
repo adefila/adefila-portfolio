@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowLeft, Sms } from "iconsax-react";
+import { ArrowLeft, Email } from "@carbon/icons-react";
 
 export const metadata: Metadata = {
   title: "Page not found | Samuel Adefila",
@@ -42,8 +42,8 @@ export default function NotFound() {
         <h1 className="nf-h">This page took a wrong turn.</h1>
         <p className="nf-p">The link may be old, or the page has moved. Head back and you will find your way.</p>
         <div className="nf-cta">
-          <a className="btn-primary nf-btn" href="/"><ArrowLeft size={16} variant="Broken" color="currentColor" /> Back to home</a>
-          <a className="hero-ghost nf-btn" href="mailto:samuel@adefilasamuel.com">Email me <Sms size={16} variant="Broken" color="currentColor" /></a>
+          <a className="btn-primary nf-btn" href="/"><ArrowLeft size={16} /> Back to home</a>
+          <a className="hero-ghost nf-btn" href="mailto:samuel@adefilasamuel.com">Email me <Email size={16} /></a>
         </div>
       </section>
       <div className="nf-mosaic" aria-hidden="true" />
