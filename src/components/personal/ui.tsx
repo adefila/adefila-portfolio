@@ -176,7 +176,7 @@ export const PP_CSS = `
 
   .pp-list { list-style: none; margin: 0; padding: 0; }
   .pp-list li { position: relative; }
-  .pp-dot { position: absolute; left: -16px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--accent-purple); }
+  .pp-dot { position: absolute; left: -16px; top: 16px; width: 5px; height: 5px; margin-top: 0; border-radius: 50%; background: var(--accent-purple); }
   .pp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 7px 0; font-family: var(--font-inter); font-size: 16px; line-height: 1.45; letter-spacing: -0.15px; color: var(--fg); text-decoration: none; }
   .pp-t { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
   .pp-t em { font-style: normal; color: var(--fg-muted); }

@@ -20,7 +20,15 @@ const PROCESS: Row[] = [
   { key: "build", title: "Build", note: "Framer or Next.js, with Claude Code and Cursor to move fast." },
   { key: "handoff", title: "Hand off", note: "Components, notes and a walkthrough so your team runs it." },
 ];
-const FIRST = ["DLP Africa", "The Initial", "BindHQ", "Leadopo", "Upside ESG", "VPA London"];
+const FIRST = ["DLP Africa", "The Initial", "Leadopo", "BookedEZ"];
+// Left off the personal site (they stay on the business site where they apply)
+const HIDDEN = ["BindHQ", "Talon Tyres", "Emalbu", "Emaibu", "The Prime Media", "VPA London", "Alyssa Corso", "Upside ESG", "Jamal Muse"];
+// Work is shown in two groups: apps (and tools) first, then websites
+const APP_KEYS = ["recorder", "neetly", "BookedEZ"];
+// A line of its own for a project, where the default (its first tag) is not enough
+// Store links, shown inside the opened case study
+const STORES: Record<string, { label: string; href: string }[]> = { BookedEZ: [{ label: "Get it on the App Store", href: "https://apps.apple.com/app/id6504119825" }] };
+const NOTES: Record<string, string> = { BookedEZ: "Events app, live on Google Play and the App Store" };
 const UPWORK = "https://upwork.com/freelancers/adefilasamuel";
 const B2B_SITE = "https://web.adefilasamuel.com";
 
@@ -73,7 +81,7 @@ const detailFor = (title: string): Detail | undefined => {
 };
 
 const NEETLY: Detail = {
-  facts: [["Role", "UI/UX design"], ["Scope", "Mobile app"], ["Tools", "Figma"]],
+  facts: [["Role", "UI/UX design"], ["Scope", "Mobile app"], ["Tools", "Figma"], ["Status", "Under development"]],
   brief: "A laundry app where customers book a pickup, follow their order and pay, without calling anyone.",
   did: "Mapped the order journey first, then designed the orders list, the account settings and a quick payment checkout, in light and dark.",
   steps: [
@@ -81,7 +89,8 @@ const NEETLY: Detail = {
     { title: "Wireframes.", lead: "The orders list, the account settings and the checkout, at low fidelity first." },
     { title: "High fidelity.", lead: "Screens designed in light and dark, with a clear payment step." },
   ],
-  result: "A complete, clickable app design, ready to hand to a developer.",
+  result: "The design is complete and the app is under development.",
+  links: [{ label: "Open the Figma file", href: "https://www.figma.com/design/qRN0l5h34zqItkuKhaCHht/Neetly-Apps?node-id=0-1&t=GLR2Ii0ld3ONHWSX-1", external: true }],
 };
 
 // "Nov 2025 to Mar 2026" -> "2025 to 2026", "Jan 2020 to now" -> "2020 to now"
@@ -101,6 +110,8 @@ const CSS = `
   #gallery > .pp-label { align-self: start; padding-top: 3px; }
   .pp-label { padding-top: 0; font-family: var(--font-inter); font-size: 14px; color: var(--fg-muted); }
   .pp-note { margin-bottom: 18px; font-family: var(--font-inter); font-size: 16px; line-height: 1.6; letter-spacing: -0.15px; color: var(--fg-secondary); }
+  .pp-group { margin: 0 0 4px; font-family: var(--font-inter); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); }
+  .pp-group-2 { margin-top: 28px; }
   .pp-more { margin-top: 12px; padding: 0 0 2px; border: 0; cursor: pointer; font-family: var(--font-inter); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; color: var(--accent-purple); background-color: transparent; background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .pp-more:hover { background-size: 100% 1px; }
   .pp-quote { padding: 9px 0; }
@@ -139,18 +150,22 @@ const CSS = `
 
 export default function PersonalPage() {
   const [all, setAll] = useState(false);
-  const first = FIRST.map((t) => devProjects.find((p) => p.title === t)).filter((p): p is (typeof devProjects)[number] => !!p);
-  const rest = devProjects.filter((p) => !FIRST.includes(p.title));
-  const projects = all ? [...first, ...rest] : first;
+  const visible = devProjects.filter((p) => !HIDDEN.includes(p.title));
+  const first = FIRST.map((t) => visible.find((p) => p.title === t)).filter((p): p is (typeof devProjects)[number] => !!p);
+  const rest = visible.filter((p) => !FIRST.includes(p.title));
+  // BookedEZ sits right under Neetly (the two app projects together), then the websites
+  const projects = (all ? [...first, ...rest] : first).slice().sort((x, y) => Number(y.title === "BookedEZ") - Number(x.title === "BookedEZ"));
 
   const workRows: Row[] = [
     { key: "recorder", title: "Grossrec", note: "Screen recorder, building now", right: "Now", href: "https://reel.samuel-cb7.workers.dev/", external: true },
-    { key: "neetly", title: "Neetly", note: "Laundry app, UI/UX", right: "2025", detail: NEETLY, badge: "Case study" },
+    { key: "neetly", title: "Neetly", note: "Laundry app, UI/UX", right: "2025", detail: NEETLY, badge: "Under development" },
     ...projects.map((p): Row => {
       const study = CASE_STUDIES[p.title];
       const href = study ?? (p.href !== "#" ? p.href : undefined);
-      const detail = detailFor(p.title);
-      return { key: p.title, title: p.title, note: p.tags[0], right: p.year, href: detail ? undefined : href, external: !study, detail, badge: detail ? "Case study" : undefined };
+      const base = detailFor(p.title);
+      const stores = STORES[p.title];
+      const detail = base && stores ? { ...base, links: [...(base.links ?? []), ...stores.map((x) => ({ ...x, external: true }))] } : base;
+      return { key: p.title, title: p.title, note: NOTES[p.title] ?? p.tags[0], right: p.year, href: detail ? undefined : href, external: !study, detail, badge: detail ? "Case study" : undefined };
     }),
   ];
   const expRows: Row[] = ROLES.map((r) => ({ key: `${r.org}-${r.when}`, title: r.role, note: r.org, right: years(r.when) }));
@@ -198,8 +213,11 @@ export default function PersonalPage() {
         <Reveal id="work" className="pp-block">
           <p className="pp-label">Work</p>
           <div>
-            <IndexList rows={workRows} />
-            <button type="button" className="pp-more" onClick={() => setAll((v) => !v)}>{all ? "Show less" : `Show all ${devProjects.length} projects`}</button>
+            <p className="pp-group">Apps</p>
+            <IndexList rows={workRows.filter((r) => APP_KEYS.includes(r.key))} />
+            <p className="pp-group pp-group-2">Websites</p>
+            <IndexList rows={workRows.filter((r) => !APP_KEYS.includes(r.key))} />
+            {rest.length > 0 && <button type="button" className="pp-more" onClick={() => setAll((v) => !v)}>{all ? "Show less" : `Show all ${first.length + rest.length} projects`}</button>}
           </div>
         </Reveal>
 
