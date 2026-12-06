@@ -37,7 +37,7 @@ export function CopyEmail({ value }: { value: string }) {
   );
 }
 
-// "Ibadan, 14:32": the time there, with a soft pulse. Drawn only on the client so the server and browser never disagree.
+// "Lagos, 14:32": the time there, with a soft pulse. Drawn only on the client so the server and browser never disagree.
 export function LocalTime() {
   const [t, setT] = useState("");
   useEffect(() => {
@@ -49,7 +49,7 @@ export function LocalTime() {
   return (
     <p className="mi-time" style={{ visibility: t ? "visible" : "hidden" }}>
       <i className="mi-pulse" aria-hidden="true" />
-      Ibadan, {t || "00:00"} local time
+      Lagos, {t || "00:00"} local time
     </p>
   );
 }

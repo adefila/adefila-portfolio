@@ -312,7 +312,7 @@ export default function PersonalPage() {
             </ul>
           </Reveal>
         </div>
-        <p className="pp-strip-foot">&copy; 2026 Samuel Adefila. Product designer and Framer developer, based in Ibadan, Nigeria.</p>
+        <p className="pp-strip-foot">&copy; 2026 Samuel Adefila. Product designer and Framer developer, based in Lagos, Nigeria.</p>
       </footer>
     </section>
   );

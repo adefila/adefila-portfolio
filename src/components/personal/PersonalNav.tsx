@@ -5,7 +5,7 @@ import { Btn } from "@/components/personal/ui";
 import Term, { TERM_CSS } from "@/components/Term";
 import { Email } from "@carbon/icons-react";
 
-// The top bar of the personal site: my name on the left, and on the right where I'd work from (flags), the time in Ibadan, and the hire button.
+// The top bar of the personal site: my name on the left, and on the right where I'd work from (flags), the time in Lagos, and the hire button.
 // Flags are the countries I'm open to relocating to, with visa sponsorship (edit this list to change them).
 const OPEN_TO: { code: string; name: string }[] = [
   { code: "us", name: "United States" },
@@ -59,7 +59,7 @@ export default function PersonalNav() {
             ))}
           </div>
         </div>
-        {time && <span className="pn-time" title="Local time in Ibadan, Nigeria"><span className="pn-city">Ibadan </span><b>{time}</b></span>}
+        {time && <span className="pn-time" title="Local time in Lagos, Nigeria"><span className="pn-city">Lagos </span><b>{time}</b></span>}
         <Btn primary href="#contact" label="Hire me" icon={<Email size={15} />} />
       </div>
     </motion.header>

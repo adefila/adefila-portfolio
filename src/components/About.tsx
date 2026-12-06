@@ -122,7 +122,7 @@ export default function About({ portrait = true, minimal = false }: { portrait?:
             <div className="ab-fade" aria-hidden="true" />
             <figcaption className="ab-cap">
               <Signature name="Samuel Adefila" />
-              <p>Product designer · Ibadan, Nigeria</p>
+              <p>Product designer · Lagos, Nigeria</p>
             </figcaption>
           </div>
         </figure>}

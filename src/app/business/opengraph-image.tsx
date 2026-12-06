@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { readFileSync } from "fs";
-import { join } from "path";
+import { MOSAIC_DATA_URL, geistRegular } from "@/lib/ogAssets";
 
 export const alt = "Samuel Adefila: websites that bring B2B companies new clients";
 export const size = { width: 1200, height: 630 };
@@ -9,8 +8,8 @@ export const contentType = "image/png";
 // Link preview of the business site (web.adefilasamuel.com): the hero in miniature. White page, the three-tile eyebrow, one centred headline,
 // and the purple mosaic rising from the bottom. Font: Geist, like the site.
 export default async function Image() {
-  const geist = readFileSync(join(process.cwd(), "node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf"));
-  const mosaic = "data:image/jpeg;base64," + readFileSync(join(process.cwd(), "public/hero/og-mosaic.jpg")).toString("base64");
+  const geist = geistRegular();
+  const mosaic = MOSAIC_DATA_URL;
   const tile = (c: string) => <div style={{ display: "flex", width: 12, height: 12, background: c, borderRadius: 2 }} />;
 
   return new ImageResponse(
