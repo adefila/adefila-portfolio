@@ -203,7 +203,7 @@ export const CASE_STUDY_DATA: CaseStudy[] = [
     outcome: "Live at batonedit.com, with a free plan, a pricing page, documentation and a changelog.",
     closing: "Its script is also installed on this site. If you build sites for clients, or you own one you cannot edit, I would like to hear how it fits.",
     site: "https://batonedit.com/",
-    hero: { kind: "sites", src: "/projects/baton/hero.webp", width: 1400, height: 875, alt: "Baton's home page: Edit your website yourself, with the editor shown underneath" },
+    hero: { kind: "First call to live sites.", src: "/projects/baton/hero.webp", width: 1400, height: 875, alt: "Baton's home page: Edit your website yourself, with the editor shown underneath" },
     shots: [],
     shotsTitle: "",
     shotsIntro: "",
