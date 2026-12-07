@@ -43,7 +43,7 @@ export default function NotFound() {
         <p className="nf-p">The link may be old, or the page has moved. Head back and you will find your way.</p>
         <div className="nf-cta">
           <a className="btn-primary nf-btn" href="/"><ArrowLeft size={16} /> Back to home</a>
-          <a className="hero-ghost nf-btn" href="mailto:samuel@adefilasamuel.com">Email me <Email size={16} /></a>
+          <a className="hero-ghost nf-btn" href="mailto:hello@adefilasamuel.com">Email me <Email size={16} /></a>
         </div>
       </section>
       <div className="nf-mosaic" aria-hidden="true" />

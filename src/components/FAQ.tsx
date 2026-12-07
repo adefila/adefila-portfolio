@@ -69,8 +69,8 @@ export default function FAQ({ all = false, moreHref }: { all?: boolean; moreHref
             style={{ ...body, fontSize: 15, letterSpacing: "-0.3px", lineHeight: 1.7, marginBottom: 0 }}
           >
             {t("faq.desc")}{" "}
-            <a href="mailto:samuel@adefilasamuel.com" style={{ color: "var(--accent-purple)", fontWeight: 500, textDecoration: "none" }}>
-              samuel@adefilasamuel.com
+            <a href="mailto:hello@adefilasamuel.com" style={{ color: "var(--accent-purple)", fontWeight: 500, textDecoration: "none" }}>
+              hello@adefilasamuel.com
             </a>
           </motion.p>
         </div>

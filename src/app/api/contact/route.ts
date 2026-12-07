@@ -36,7 +36,7 @@ const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/;
 
 // One professional address for everything: enquiries arrive here, confirmations are sent
 // from here, and client replies come back here. adefilasamuel.com is verified with Resend.
-const CONTACT_EMAIL = "samuel@adefilasamuel.com";
+const CONTACT_EMAIL = "hello@adefilasamuel.com";
 const FROM_NAME = "Samuel Adefila";
 const FROM_ADDRESS = CONTACT_EMAIL;
 const TO_ADDRESS = CONTACT_EMAIL;

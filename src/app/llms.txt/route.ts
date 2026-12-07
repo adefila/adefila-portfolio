@@ -29,7 +29,7 @@ const BODY = `# Samuel Adefila
 - Product manager and lead product designer, BookedEZ (2023 to 2025)
 
 ## Contact
-- Email: samuel@adefilasamuel.com
+- Email: hello@adefilasamuel.com
 - LinkedIn: https://www.linkedin.com/in/adefila-samuel-144448201/
 - Upwork: https://upwork.com/freelancers/adefilasamuel
 `;

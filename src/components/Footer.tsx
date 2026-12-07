@@ -6,7 +6,7 @@ import { useLang } from "@/context/LangContext";
 import { useState } from "react";
 import { BOOKING_URL } from "@/lib/booking";
 
-const FOOTER_EMAIL = "samuel@adefilasamuel.com";
+const FOOTER_EMAIL = "hello@adefilasamuel.com";
 
 function FooterCopyEmail() {
   const [copied, setCopied] = useState(false);

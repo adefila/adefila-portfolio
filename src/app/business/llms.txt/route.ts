@@ -29,7 +29,7 @@ const BODY = `# Samuel Adefila: B2B website design and Framer development
 
 ## Contact
 - Book a free discovery call: https://web.adefilasamuel.com/
-- Email: samuel@adefilasamuel.com
+- Email: hello@adefilasamuel.com
 `;
 
 export function GET() {

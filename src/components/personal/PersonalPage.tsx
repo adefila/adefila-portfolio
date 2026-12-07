@@ -171,7 +171,7 @@ export default function PersonalPage() {
   ];
   const expRows: Row[] = ROLES.map((r) => ({ key: `${r.org}-${r.when}`, title: r.role, note: r.org, right: years(r.when) }));
   const contactRows: Row[] = [
-    { key: "mail", title: "Email", note: "samuel@adefilasamuel.com", href: "mailto:samuel@adefilasamuel.com" },
+    { key: "mail", title: "Email", note: "hello@adefilasamuel.com", href: "mailto:hello@adefilasamuel.com" },
     { key: "li", title: "LinkedIn", note: "adefila-samuel", href: "https://www.linkedin.com/in/adefila-samuel-144448201/", external: true },
     { key: "up", title: "Upwork", note: "Top Rated", href: UPWORK, external: true },
     { key: "call", title: "Call", note: "Book a free discovery call", href: BOOKING_URL, external: true },
@@ -199,7 +199,7 @@ export default function PersonalPage() {
         <Reveal now delay={0.16}>
           <div className="pp-cta">
             <Btn primary download href="/samuel-adefila-cv.pdf" label="Download CV" icon={<Download size={16} />} />
-            <Btn href="mailto:samuel@adefilasamuel.com" label="Email me" icon={<Email size={16} />} />
+            <Btn href="mailto:hello@adefilasamuel.com" label="Email me" icon={<Email size={16} />} />
           </div>
         </Reveal>
 
@@ -255,7 +255,7 @@ export default function PersonalPage() {
             </blockquote>
             <p className="pp-note pp-ask">
               Read something good lately? Tell me what to read next:{" "}
-              <a className="pp-link" href="mailto:samuel@adefilasamuel.com?subject=A%20book%20for%20you">recommend me a book</a>.
+              <a className="pp-link" href="mailto:hello@adefilasamuel.com?subject=A%20book%20for%20you">recommend me a book</a>.
             </p>
           </div>
         </Reveal>
@@ -306,7 +306,7 @@ export default function PersonalPage() {
                     <span>{r.title}</span><em>{r.note?.replace("@", "@\u200b")}</em>
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
-                  {r.key === "mail" && <CopyEmail value="samuel@adefilasamuel.com" />}
+                  {r.key === "mail" && <CopyEmail value="hello@adefilasamuel.com" />}
                 </li>
               ))}
             </ul>

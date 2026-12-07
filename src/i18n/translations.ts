@@ -1562,13 +1562,13 @@ export const T: Record<string, Partial<Record<LangCode, string>> & { en: string 
     ja: "24時間以内にご連絡します。",
   },
   "contact.error": {
-    en: "Something went wrong. Try emailing me directly at samuel@adefilasamuel.com",
-    fr: "Quelque chose s'est mal passé. Essayez de m'envoyer un email directement à samuel@adefilasamuel.com",
-    es: "Algo salió mal. Intenta enviarme un email directamente a samuel@adefilasamuel.com",
-    de: "Etwas ist schiefgelaufen. Versuchen Sie, mir direkt eine E-Mail zu senden: samuel@adefilasamuel.com",
-    pt: "Algo deu errado. Tente me enviar um email diretamente para samuel@adefilasamuel.com",
-    zh: "出现错误。请直接发邮件至 samuel@adefilasamuel.com",
-    ja: "エラーが発生しました。samuel@adefilasamuel.com に直接メールしてください",
+    en: "Something went wrong. Try emailing me directly at hello@adefilasamuel.com",
+    fr: "Quelque chose s'est mal passé. Essayez de m'envoyer un email directement à hello@adefilasamuel.com",
+    es: "Algo salió mal. Intenta enviarme un email directamente a hello@adefilasamuel.com",
+    de: "Etwas ist schiefgelaufen. Versuchen Sie, mir direkt eine E-Mail zu senden: hello@adefilasamuel.com",
+    pt: "Algo deu errado. Tente me enviar um email diretamente para hello@adefilasamuel.com",
+    zh: "出现错误。请直接发邮件至 hello@adefilasamuel.com",
+    ja: "エラーが発生しました。hello@adefilasamuel.com に直接メールしてください",
   },
 
   // ── Featured Projects ─────────────────────────────────────────────────

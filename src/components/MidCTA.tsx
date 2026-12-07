@@ -5,7 +5,7 @@ import { useLang } from "@/context/LangContext";
 import MagneticButton from "./MagneticButton";
 import { BOOKING_URL } from "@/lib/booking";
 
-const EMAIL = "samuel@adefilasamuel.com";
+const EMAIL = "hello@adefilasamuel.com";
 
 export default function MidCTA() {
   const { t, lang } = useLang();

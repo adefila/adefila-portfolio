@@ -9,7 +9,7 @@ import Dropdown from "./Dropdown";
 import { trackEvent } from "@/lib/gtag";
 import RevealWords, { revealDelayAfter } from "./RevealWords";
 
-const EMAIL = "samuel@adefilasamuel.com";
+const EMAIL = "hello@adefilasamuel.com";
 
 function CopyEmailRow() {
   const [copied, setCopied] = useState(false);

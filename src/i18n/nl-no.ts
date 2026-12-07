@@ -14,7 +14,7 @@ export const NL_NO: Record<string, { nl: string; no: string }> = {
   "contact.ph.name": { nl: "Uw naam", no: "Navnet ditt" },
   "contact.success.title": { nl: "Bericht verzonden.", no: "Melding sendt." },
   "contact.success.desc": { nl: "Ik reageer binnen 24 uur.", no: "Jeg svarer deg innen 24 timer." },
-  "contact.error": { nl: "Er ging iets mis. Mail me direct op samuel@adefilasamuel.com", no: "Noe gikk galt. Send meg en e-post direkte på samuel@adefilasamuel.com" },
+  "contact.error": { nl: "Er ging iets mis. Mail me direct op hello@adefilasamuel.com", no: "Noe gikk galt. Send meg en e-post direkte på hello@adefilasamuel.com" },
   "faq.eyebrow": { nl: "F . A . Q", no: "F . A . Q" },
   "faq.h1": { nl: "Nog twijfels?", no: "Fortsatt i tvil?" },
   "faq.h2": { nl: "Laat mij het ophelderen.", no: "La meg rydde opp i det." },
