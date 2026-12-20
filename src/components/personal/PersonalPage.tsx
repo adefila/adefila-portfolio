@@ -21,7 +21,7 @@ const PROCESS: Row[] = [
   { key: "build", title: "Build", note: "Framer or Next.js, with Claude Code and Cursor to move fast." },
   { key: "handoff", title: "Hand off", note: "Components, notes and a walkthrough so your team runs it." },
 ];
-const FIRST = ["DLP Africa", "The Initial", "Leadopo", "BookedEZ"];
+const FIRST = ["DLP Africa", "The Initial", "Leadopo", "BookedEZ", "Triadra", "Duefold"];
 // Left off the personal site (they stay on the business site where they apply)
 const HIDDEN = ["BindHQ", "Talon Tyres", "Emalbu", "Emaibu", "The Prime Media", "VPA London", "Alyssa Corso", "Upside ESG", "Jamal Muse"];
 // Work is shown in two groups: apps (and tools) first, then websites

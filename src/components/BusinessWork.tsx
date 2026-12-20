@@ -21,6 +21,8 @@ const CONCEPTS: Card[] = [
   { key: "datum", title: "Datum Build", note: "Contractor, West Africa", year: "2026", image: "/work/datum-build.webp", href: "https://datum-build.samuel-cb7.workers.dev/", external: true },
   { key: "calder", title: "Calder Health", note: "Telehealth", year: "2026", image: "/work/calder-health.webp", href: "https://calder-health.samuel-cb7.workers.dev/", external: true },
   { key: "talon", title: "Talon Tyres", note: "Automotive e-commerce", year: "2026", image: "/work/talon-tyres.webp", href: "https://talon-tyres.samuel-cb7.workers.dev/", external: true },
+  { key: "triadra", title: "Triadra", note: "B2B SaaS, security", year: "2026", image: "/work/triadra.webp", href: "https://triadra.framer.ai/", external: true },
+  { key: "duefold", title: "Duefold", note: "AI collections agent", year: "2026", image: "/work/duefold.webp", href: "https://duefold.framer.ai/", external: true },
 ];
 
 const TABS = [

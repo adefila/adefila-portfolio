@@ -144,6 +144,26 @@ export const devProjects: Project[] = [
     screenshot: "/projects/design/bookedez.jpg",
     badge: "Live on Stores",
   },
+  {
+    title: "Triadra",
+    bg: "#dfe5fb",
+    alt: "Triadra concept brand: a shield cut into three facets, shown on the product website for an AI security-questionnaire tool",
+    desc: "Concept brand for an AI tool that drafts vendor security questionnaires. Logo system, colour, type, icons, product screens, website and a logo film.",
+    year: "2026",
+    tags: ["Brand identity", "Concept"],
+    href: "https://triadra.framer.ai/",
+    screenshot: "/projects/design/triadra.jpg",
+  },
+  {
+    title: "Duefold",
+    bg: "#d9e6dc",
+    alt: "Duefold, an AI collections agent: dark green brand with a lime accent, on a laptop and a phone",
+    desc: "Brand kit and marketing site for an AI collections agent. Built in Astro, then rebuilt in Framer with a CMS blog and nine extra pages.",
+    year: "2026",
+    tags: ["Brand and website", "Astro and Framer"],
+    href: "https://duefold.framer.ai/",
+    screenshot: "/projects/design/duefold.jpg",
+  },
 ];
 
 // Kept for later; not shown for now.
