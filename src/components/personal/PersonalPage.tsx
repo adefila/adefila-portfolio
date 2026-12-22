@@ -1,14 +1,14 @@
 "use client";
-import { useState } from "react";
 import { motion } from "framer-motion";
 import Gallery from "@/components/personal/Gallery";
 import { ArrowUpRight, Download, Email } from "@carbon/icons-react";
-import { CopyEmail, LocalTime, MICRO_CSS, ScrollProgress } from "./Micro";
+import { CopyEmail, LocalTime, MICRO_CSS } from "./Micro";
 import Toolkit from "@/components/personal/Toolkit";
 import { ROLES } from "@/components/personal/Experience";
 import { Btn, IndexList, PP_CSS, Reveal } from "@/components/personal/ui";
 import type { Detail, Row } from "@/components/personal/ui";
-import { devProjects } from "@/components/Projects";
+import FeaturedWork from "@/components/personal/FeaturedWork";
+import type { Work } from "@/components/personal/FeaturedWork";
 import { CASE_STUDIES } from "@/lib/caseStudies";
 import { BOOKING_URL } from "@/lib/booking";
 import { CASE_STUDY_DATA } from "@/lib/caseStudyData";
@@ -21,15 +21,25 @@ const PROCESS: Row[] = [
   { key: "build", title: "Build", note: "Framer or Next.js, with Claude Code and Cursor to move fast." },
   { key: "handoff", title: "Hand off", note: "Components, notes and a walkthrough so your team runs it." },
 ];
-const FIRST = ["DLP Africa", "The Initial", "Leadopo", "BookedEZ", "Triadra", "Duefold"];
-// Left off the personal site (they stay on the business site where they apply)
-const HIDDEN = ["BindHQ", "Talon Tyres", "Emalbu", "Emaibu", "The Prime Media", "VPA London", "Alyssa Corso", "Upside ESG", "Jamal Muse"];
-// Work is shown in two groups: apps (and tools) first, then websites
-const APP_KEYS = ["recorder", "neetly", "BookedEZ"];
-// A line of its own for a project, where the default (its first tag) is not enough
-// Store links, shown inside the opened case study
-const STORES: Record<string, { label: string; href: string }[]> = { BookedEZ: [{ label: "Get it on the App Store", href: "https://apps.apple.com/app/id6504119825" }] };
-const NOTES: Record<string, string> = { BookedEZ: "Events app, live on Google Play and the App Store" };
+// The work on show, in order, with the one line under each picture: what it was, then what it did. Everything is from the case study record.
+const CLIENT: { title: string; note: string; half?: boolean }[] = [
+  { title: "Baton", note: "My own product, designed and built. Clients edit their live website, developers stay in control." },
+  { title: "BookedEZ", note: "Events app, live on the App Store and Google Play. $10K+ paid out in under a month." },
+  { title: "DLP Africa", note: "Telecom website in Ghana. 12 pages designed, built and live in four weeks." },
+  { title: "The Initial", note: "Agency landing page. 5+ new clients from one page.", half: true },
+  { title: "Leadopo", note: "Lead generation site, fixed in every language it runs in.", half: true },
+];
+const CONCEPTS: typeof CLIENT = [
+  { title: "Triadra", note: "Security reviews, answered. Brand identity and website.", half: true },
+  { title: "Duefold", note: "An AI agent that chases invoices. Brand kit and website.", half: true },
+];
+// Extra links, shown at the end of the opened case study
+const EXTRA: Record<string, { label: string; href: string }[]> = {
+  BookedEZ: [
+    { label: "Get it on the App Store", href: "https://apps.apple.com/app/id6504119825" },
+    { label: "Watch the CEO talk about it (1:40)", href: "/davonte-wheeler.mp4" },
+  ],
+};
 const UPWORK = "https://upwork.com/freelancers/adefilasamuel";
 const B2B_SITE = "https://web.adefilasamuel.com";
 
@@ -111,10 +121,7 @@ const CSS = `
   #gallery > .pp-label { align-self: start; padding-top: 3px; }
   .pp-label { padding-top: 0; font-family: var(--font-inter); font-size: 14px; color: var(--fg-muted); }
   .pp-note { margin-bottom: 18px; font-family: var(--font-inter); font-size: 16px; line-height: 1.6; letter-spacing: -0.15px; color: var(--fg-secondary); }
-  .pp-group { margin: 0 0 4px; font-family: var(--font-inter); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); }
-  .pp-group-2 { margin-top: 28px; }
-  .pp-more { margin-top: 12px; padding: 0 0 2px; border: 0; cursor: pointer; font-family: var(--font-inter); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; color: var(--accent-purple); background-color: transparent; background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .pp-more:hover { background-size: 100% 1px; }
+  .pp-block-first { margin-top: 8px; }
   .pp-quote { padding: 9px 0; }
   .pp-mark { color: inherit; background: linear-gradient(#ece3fd, #ece3fd) no-repeat 0 0 / 0% 100%; padding: 1px 3px; margin: 0 -3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .pp-quote p { font-family: var(--font-inter); font-size: 16px; line-height: 1.5; letter-spacing: -0.15px; color: var(--fg); }
@@ -150,26 +157,17 @@ const CSS = `
 `;
 
 export default function PersonalPage() {
-  const [all, setAll] = useState(false);
-  const visible = devProjects.filter((p) => !HIDDEN.includes(p.title));
-  const first = FIRST.map((t) => visible.find((p) => p.title === t)).filter((p): p is (typeof devProjects)[number] => !!p);
-  const rest = visible.filter((p) => !FIRST.includes(p.title));
-  // BookedEZ sits right under Neetly (the two app projects together), then the websites
-  const projects = (all ? [...first, ...rest] : first).slice().sort((x, y) => Number(y.title === "BookedEZ") - Number(x.title === "BookedEZ"));
-
-  const workRows: Row[] = [
-    { key: "recorder", title: "Grossrec", note: "Screen recorder, building now", right: "Now", href: "https://reel.samuel-cb7.workers.dev/", external: true },
-    { key: "neetly", title: "Neetly", note: "Laundry app, UI/UX", right: "2025", detail: NEETLY, badge: "Under development" },
-    ...projects.map((p): Row => {
-      const study = CASE_STUDIES[p.title];
-      const href = study ?? (p.href !== "#" ? p.href : undefined);
-      const base = detailFor(p.title);
-      const stores = STORES[p.title];
-      const detail = base && stores ? { ...base, links: [...(base.links ?? []), ...stores.map((x) => ({ ...x, external: true }))] } : base;
-      return { key: p.title, title: p.title, note: NOTES[p.title] ?? p.tags[0], right: p.year, href: detail ? undefined : href, external: !study, detail, badge: detail ? "Case study" : undefined };
-    }),
+  const toWork = (w: (typeof CLIENT)[number]): Work => {
+    const base = detailFor(w.title);
+    const extra = EXTRA[w.title];
+    const detail = base && extra ? { ...base, links: [...(base.links ?? []), ...extra.map((x) => ({ ...x, external: true }))] } : base;
+    return { key: w.title, title: w.title, note: w.note, half: w.half, detail };
+  };
+  const nextRows: Row[] = [
+    { key: "neetly", title: "Neetly", note: "Laundry app, designed and now in development", right: "2025", detail: NEETLY },
+    { key: "recorder", title: "Grossrec", note: "Screen recorder, building it now", right: "Now", href: "https://reel.samuel-cb7.workers.dev/", external: true },
   ];
-  const expRows: Row[] = ROLES.map((r) => ({ key: `${r.org}-${r.when}`, title: r.role, note: r.org, right: years(r.when) }));
+  const expRows: Row[] = ROLES.map((r) => ({ key: `${r.org}-${r.when}`, title: r.role, note: r.org, right: years(r.when), line: r.points[0] }));
   const contactRows: Row[] = [
     { key: "mail", title: "Email", note: "hello@adefilasamuel.com", href: "mailto:hello@adefilasamuel.com" },
     { key: "li", title: "LinkedIn", note: "adefila-samuel", href: "https://www.linkedin.com/in/adefila-samuel-144448201/", external: true },
@@ -182,7 +180,6 @@ export default function PersonalPage() {
       <style>{CSS}</style>
       <style>{PP_CSS}</style>
       <style>{MICRO_CSS}</style>
-      <ScrollProgress />
       <div className="pp-col">
         <Reveal now><h1>Product designer who ships in code.</h1></Reveal>
         <Reveal now delay={0.08}>
@@ -203,61 +200,16 @@ export default function PersonalPage() {
           </div>
         </Reveal>
 
-        <Reveal id="toolkit" className="pp-block">
-          <p className="pp-label">Toolkit</p>
-          <Toolkit />
-        </Reveal>
+        <FeaturedWork client={CLIENT.map(toWork)} concepts={CONCEPTS.map(toWork)} />
 
-        <Reveal id="process" className="pp-block">
-          <p className="pp-label">Process</p>
-          <IndexList rows={PROCESS} />
-        </Reveal>
-
-        <Reveal id="work" className="pp-block">
-          <p className="pp-label">Work</p>
-          <div>
-            <p className="pp-group">Apps</p>
-            <IndexList rows={workRows.filter((r) => APP_KEYS.includes(r.key))} />
-            <p className="pp-group pp-group-2">Websites</p>
-            <IndexList rows={workRows.filter((r) => !APP_KEYS.includes(r.key))} />
-            {rest.length > 0 && <button type="button" className="pp-more" onClick={() => setAll((v) => !v)}>{all ? "Show less" : `Show all ${first.length + rest.length} projects`}</button>}
-          </div>
-        </Reveal>
-
-        <Reveal id="b2b" className="pp-block">
-          <p className="pp-label">B2B</p>
-          <div>
-            <p className="pp-note">
-              Alongside this, I build websites for B2B companies: Framer or custom code, one fixed scope and price, and a site made to bring in qualified enquiries.
-              If your company needs one, everything is on the{" "}
-              <a className="pp-link" href={B2B_SITE} target="_blank" rel="noopener noreferrer">B2B page</a>.
-            </p>
-          </div>
+        <Reveal id="next" className="pp-block pp-block-first">
+          <p className="pp-label">In progress</p>
+          <IndexList rows={nextRows} />
         </Reveal>
 
         <Reveal id="experience" className="pp-block">
           <p className="pp-label">Experience</p>
           <IndexList rows={expRows} />
-        </Reveal>
-
-        <Reveal id="gallery" className="pp-block">
-          <p className="pp-label">Gallery</p>
-          <Gallery images={GALLERY} />
-        </Reveal>
-
-        <Reveal id="books" className="pp-block">
-          <p className="pp-label">Books</p>
-          <div>
-            <IndexList rows={BOOKS} />
-            <blockquote className="pp-bq">
-              <p>&ldquo;None of us know what will happen. Don&rsquo;t spend time worrying about it. Make the most beautiful thing you can. Try to do that every day. That&rsquo;s it.&rdquo;</p>
-              <footer>Laurie Anderson, in Keep Going. My favourite line right now.</footer>
-            </blockquote>
-            <p className="pp-note pp-ask">
-              Read something good lately? Tell me what to read next:{" "}
-              <a className="pp-link" href="mailto:hello@adefilasamuel.com?subject=A%20book%20for%20you">recommend me a book</a>.
-            </p>
-          </div>
         </Reveal>
 
         <Reveal id="testimonials" className="pp-block">
@@ -282,6 +234,46 @@ export default function PersonalPage() {
           </ul>
         </Reveal>
 
+        <Reveal id="toolkit" className="pp-block">
+          <p className="pp-label">Toolkit</p>
+          <Toolkit />
+        </Reveal>
+
+        <Reveal id="process" className="pp-block">
+          <p className="pp-label">Process</p>
+          <IndexList rows={PROCESS} />
+        </Reveal>
+
+        <Reveal id="b2b" className="pp-block">
+          <p className="pp-label">B2B</p>
+          <div>
+            <p className="pp-note">
+              Alongside this, I build websites for B2B companies: Framer or custom code, one fixed scope and price, and a site made to bring in qualified enquiries.
+              If your company needs one, everything is on the{" "}
+              <a className="pp-link" href={B2B_SITE} target="_blank" rel="noopener noreferrer">B2B page</a>.
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal id="gallery" className="pp-block">
+          <p className="pp-label">Gallery</p>
+          <Gallery images={GALLERY} />
+        </Reveal>
+
+        <Reveal id="books" className="pp-block">
+          <p className="pp-label">Books</p>
+          <div>
+            <IndexList rows={BOOKS} />
+            <blockquote className="pp-bq">
+              <p>&ldquo;None of us know what will happen. Don&rsquo;t spend time worrying about it. Make the most beautiful thing you can. Try to do that every day. That&rsquo;s it.&rdquo;</p>
+              <footer>Laurie Anderson, in Keep Going. My favourite line right now.</footer>
+            </blockquote>
+            <p className="pp-note pp-ask">
+              Read something good lately? Tell me what to read next:{" "}
+              <a className="pp-link" href="mailto:hello@adefilasamuel.com?subject=A%20book%20for%20you">recommend me a book</a>.
+            </p>
+          </div>
+        </Reveal>
       </div>
 
       <footer id="contact" className="pp-strip">

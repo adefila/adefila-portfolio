@@ -59,7 +59,59 @@ export type Detail = {
   closing?: string;
   links?: { label: string; href: string; external?: boolean }[];
 };
-export type Row = { key: string; title: string; note?: string; right?: string; href?: string; external?: boolean; detail?: Detail; badge?: string };
+export type Row = { key: string; title: string; note?: string; right?: string; href?: string; external?: boolean; detail?: Detail; badge?: string; line?: string };
+
+// The story of a project, opened under its row or its picture
+export function DetailView({ detail }: { detail: Detail }) {
+  return (
+    <>
+      <div className="pp-detail-in">
+        {detail.facts && (
+          <dl className="pp-facts">
+            {detail.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        )}
+        <div><h4>The brief</h4><p>{detail.brief}</p></div>
+        <div><h4>What I did</h4><p>{detail.did}</p>{detail.constraint && <p className="pp-sub">{detail.constraint}</p>}</div>
+        {detail.steps && (
+          <div>
+            <h4>The process</h4>
+            <ol className="pp-steps">
+              {detail.steps.map((st) => <li key={st.title}><b>{st.title}</b>{st.lead && <span> {st.lead}</span>}</li>)}
+            </ol>
+          </div>
+        )}
+        {detail.decisions && (
+          <div>
+            <h4>Decisions that mattered</h4>
+            <ul className="pp-steps">
+              {detail.decisions.map((d) => <li key={d.title}><b>{d.title}</b><span> {d.body}</span></li>)}
+            </ul>
+          </div>
+        )}
+        <div>
+          <h4>The result</h4>
+          <p>{detail.result}</p>
+          {detail.metrics && <p className="pp-metrics">{detail.metrics.map((m) => <span key={m}>{m}</span>)}</p>}
+          {detail.closing && <p className="pp-sub">{detail.closing}</p>}
+        </div>
+        {detail.quote && (
+          <blockquote className="pp-quote-in">
+            <p>&ldquo;{detail.quote.text}&rdquo;</p>
+            <cite>{detail.quote.by}, {detail.quote.role}</cite>
+          </blockquote>
+        )}
+      </div>
+      {detail.links && (
+        <p className="pp-detail-links">
+          {detail.links.map((l) => (
+            <a key={l.href} className="pp-link" href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a>
+          ))}
+        </p>
+      )}
+    </>
+  );
+}
 
 export function IndexList({ rows }: { rows: Row[] }) {
   const [active, setActive] = useState<string | null>(null);
@@ -103,6 +155,7 @@ export function IndexList({ rows }: { rows: Row[] }) {
             ) : (
               <span className="pp-row">{inner}</span>
             )}
+            {r.line && <p className="pp-line">{r.line}</p>}
             <AnimatePresence initial={false}>
               {r.detail && isOpen && (
                 <motion.div
@@ -112,50 +165,7 @@ export function IndexList({ rows }: { rows: Row[] }) {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ height: { type: "spring", stiffness: 260, damping: 32 }, opacity: { duration: 0.25 } }}
                 >
-                  <div className="pp-detail-in">
-                    {r.detail.facts && (
-                      <dl className="pp-facts">
-                        {r.detail.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-                      </dl>
-                    )}
-                    <div><h4>The brief</h4><p>{r.detail.brief}</p></div>
-                    <div><h4>What I did</h4><p>{r.detail.did}</p>{r.detail.constraint && <p className="pp-sub">{r.detail.constraint}</p>}</div>
-                    {r.detail.steps && (
-                      <div>
-                        <h4>The process</h4>
-                        <ol className="pp-steps">
-                          {r.detail.steps.map((st) => <li key={st.title}><b>{st.title}</b>{st.lead && <span> {st.lead}</span>}</li>)}
-                        </ol>
-                      </div>
-                    )}
-                    {r.detail.decisions && (
-                      <div>
-                        <h4>Decisions that mattered</h4>
-                        <ul className="pp-steps">
-                          {r.detail.decisions.map((d) => <li key={d.title}><b>{d.title}</b><span> {d.body}</span></li>)}
-                        </ul>
-                      </div>
-                    )}
-                    <div>
-                      <h4>The result</h4>
-                      <p>{r.detail.result}</p>
-                      {r.detail.metrics && <p className="pp-metrics">{r.detail.metrics.map((m) => <span key={m}>{m}</span>)}</p>}
-                      {r.detail.closing && <p className="pp-sub">{r.detail.closing}</p>}
-                    </div>
-                    {r.detail.quote && (
-                      <blockquote className="pp-quote-in">
-                        <p>&ldquo;{r.detail.quote.text}&rdquo;</p>
-                        <cite>{r.detail.quote.by}, {r.detail.quote.role}</cite>
-                      </blockquote>
-                    )}
-                  </div>
-                  {r.detail.links && (
-                    <p className="pp-detail-links">
-                      {r.detail.links.map((l) => (
-                        <a key={l.href} className="pp-link" href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a>
-                      ))}
-                    </p>
-                  )}
+                  <DetailView detail={r.detail} />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -207,6 +217,7 @@ export const PP_CSS = `
   .pp-detail-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 12px; font-family: var(--font-inter); font-size: 14px; }
   .pp-d { position: relative; font-size: 14px; color: var(--fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .pp-chev-empty { display: none; }
+  .pp-line { margin: -5px 0 9px; font-family: var(--font-inter); font-size: 15px; line-height: 1.5; letter-spacing: -0.15px; color: var(--fg-secondary); }
   @media (max-width: 640px) {
     .pp-dot { display: none; }
     .pp-row { gap: 10px; font-size: 15px; }

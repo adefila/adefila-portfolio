@@ -1,18 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Copy, Checkmark } from "@carbon/icons-react";
 
-// Small touches for the personal site: a hairline that fills as you read, a click-to-copy email with a confirmation, and the local time where I am.
-
-// A 1px purple line along the top of the page that grows with the scroll.
-export function ScrollProgress() {
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const x = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
-  if (reduced) return null;
-  return <motion.div aria-hidden="true" className="mi-progress" style={{ scaleX: x }} />;
-}
+// Small touches for the personal site: a click-to-copy email with a confirmation, and the local time where I am.
 
 // Copies the address; the icon turns into a tick and a small "Copied" appears for a moment.
 export function CopyEmail({ value }: { value: string }) {
@@ -55,7 +46,6 @@ export function LocalTime() {
 }
 
 export const MICRO_CSS = `
-  .mi-progress { position: fixed; top: 0; left: 0; right: 0; height: 1px; background: var(--accent-purple); transform-origin: 0 50%; z-index: 9500; pointer-events: none; }
   .pp-strip-list li { display: flex; align-items: center; gap: 8px; }
   .pp-strip-list li > a { flex: 1; min-width: 0; }
   .mi-copy { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 4px; border: 0; background: none; color: #fff; opacity: 0.6; cursor: pointer; font-family: var(--font-inter); font-size: 12px; transition: opacity 0.25s ease; }

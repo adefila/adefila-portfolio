@@ -6,13 +6,13 @@ import { motion } from "framer-motion";
 // section you are reading. Only on wide screens, where there is room beside the column.
 const ITEMS: { id: string; label: string }[] = [
   { id: "hero", label: "Intro" },
-  { id: "toolkit", label: "Toolkit" },
-  { id: "process", label: "Process" },
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
+  { id: "testimonials", label: "Kind words" },
+  { id: "toolkit", label: "Toolkit" },
+  { id: "process", label: "Process" },
   { id: "gallery", label: "Gallery" },
   { id: "books", label: "Books" },
-  { id: "testimonials", label: "Kind words" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -53,9 +53,9 @@ export default function PersonalToc() {
       }
       const next = atEnd ? ITEMS[ITEMS.length - 1].id : current;
       setActive(next);
-      // At the very bottom the dot belongs to Contact, but if Kind words is still on screen above it, its label stays lit as well
-      const kw = document.getElementById("testimonials");
-      setLit(next === "contact" && kw && kw.getBoundingClientRect().bottom > window.innerHeight * 0.2 ? "testimonials" : null);
+      // At the very bottom the dot belongs to Contact, but if Books is still on screen above it, its label stays lit as well
+      const last = document.getElementById("books");
+      setLit(next === "contact" && last && last.getBoundingClientRect().bottom > window.innerHeight * 0.2 ? "books" : null);
     };
     const onScroll = update;
     update();
