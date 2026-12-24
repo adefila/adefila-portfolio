@@ -51,7 +51,7 @@ const JSON_LD = {
 export default function BusinessPage() {
   preload("/hero/mosaic.webp", { as: "image", fetchPriority: "high" });
   return (
-    <main style={{ background: "var(--bg)", minHeight: "100vh", overflowX: "hidden", width: "100%" }}>
+    <main style={{ background: "var(--bg)", minHeight: "100vh", overflowX: "clip", width: "100%" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <HeroClear />
       <ScrollReveal />
