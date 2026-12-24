@@ -45,6 +45,8 @@ export type CaseStudy = {
     | { kind: "devices"; laptop: { src: string; alt: string }; phones: { src: string; alt: string }[] };
   // Still pictures of an app or product, shown with the work (for example the screens of a web app).
   stills?: { src: string; width: number; height: number; alt: string; caption: string }[];
+  // Pictures and one film shown inside the opened story, in order. `half` puts two side by side.
+  gallery?: { src: string; width: number; height: number; alt: string; caption?: string; half?: boolean; film?: string }[];
   // One or two sentences that close the result, for projects without a written quote or video.
   closing?: string;
   shots: CaseShot[];
@@ -626,6 +628,64 @@ export const CASE_STUDY_DATA: CaseStudy[] = [
       ],
     },
     description: "A brand kit and marketing site for Duefold, an AI collections agent: dark green with one lime accent, a 14-section site built in Astro and rebuilt in Framer with a CMS blog, nine extra pages and listing images.",
+  },
+  {
+    slug: "again",
+    client: "Again",
+    industry: "Strength training · Brand, app and website",
+    title: "Again: a strength brand where every letter is heavier than the last.",
+    lede: "Again is a concept brand for people who lift. I designed the logo, a typeface, an app for phone and watch, a film and a live website, all from one idea: do the same lift again, and add a little.",
+    facts: [
+      ["Client", "Again (concept brand)"],
+      ["Role", "Brand, type, app, motion and web design"],
+      ["Scope", "Logo, typeface, app prototype, film, website, guidelines"],
+      ["Timeline", "December 2026"],
+      ["Tools", "Claude Code, Astro, Cloudflare"],
+      ["Status", "Website live, app is a prototype"],
+    ],
+    brief: "Strength training has one simple rule: do the same lift again, and add a little. I wanted a brand that shows that rule instead of explaining it, and that still works when your hands are on a bar.",
+    did: "I put the rule into the name, then built everything from it. Each letter of the logo is about 1.4 times heavier than the one before. The symbol is two arrows: last time underneath, this time on top. The same shapes became a typeface, an app, a film, gym kit and a website.",
+    constraint: "No fades, no shadows, and the arrows always point up. The plate colours only appear next to a weight.",
+    decisions: [
+      { title: "I threw out the first logo", body: "It was round and friendly, and it could have sold oat milk. I started again from a heavy bar." },
+      { title: "Colour is weight", body: "Red, blue, yellow and green are the 25, 20, 15 and 10 kilo competition plates. In the app, the screen takes the colour of the heaviest plate on the bar, so you can tell how hard the day is from across the room." },
+      { title: "The watch counts, not your thumb", body: "Nobody can tap a phone with both hands on a bar. In the design the watch counts the reps, the phone stays on the floor, and next time the app asks for 2.5 kilos more." },
+    ],
+    reflection: "The next step is to test the app with people who lift, mid-set, and to clear the name before any real use.",
+    metric: { text: "1.4x", label: "heavier, letter after letter" },
+    extraMetrics: [
+      { value: 5, label: "weights in the typeface, Warm-up to Max" },
+      { value: 25, label: "pages of brand guidelines" },
+    ],
+    outcome: "A complete brand with its own typeface, a clickable app prototype, a film and a live website.",
+    closing: "Again is a concept. The app is not in any store, the watch counting is designed but not built, and none of the kit is for sale. Photography is from Unsplash, with the logo added by me.",
+    site: "https://again-website.samuel-cb7.workers.dev",
+    hero: { kind: "site", src: "/projects/home/again.webp", width: 1880, height: 1116, alt: "The Again wordmark painted in red on a gym wall above a row of kettlebells" },
+    gallery: [
+      { src: "/projects/again/breakdown.webp", width: 1440, height: 926, alt: "The Again symbol and wordmark on a grid, with angles and stem widths marked", caption: "The logo on its grid. Every cut is 45 degrees." },
+      { src: "/projects/again/plates.webp", width: 1440, height: 977, alt: "Four colour blocks marked 25, 20, 15 and 10, sized like weight plates", caption: "The colours are the plates.", half: true },
+      { src: "/projects/again/kettlebell.webp", width: 1440, height: 960, alt: "A person holding a kettlebell with the Again wordmark, wearing the watch app", caption: "The logo on iron, the app on the wrist.", half: true },
+      { src: "/projects/again/app.webp", width: 1440, height: 874, alt: "Four app screens: today's lifts, progress, personal bests and a new best", caption: "Today, progress, bests and a new best." },
+      { src: "/projects/again/film.webp", width: 1440, height: 810, alt: "The Again brand film", caption: "The brand film, 23 seconds.", film: "https://again-website.samuel-cb7.workers.dev/film/again.mp4" },
+      { src: "/projects/again/posters.webp", width: 1440, height: 960, alt: "A person walking past a brick wall covered in Again posters in the plate colours", caption: "Street posters. The number gets wider as the load grows." },
+      { src: "/projects/again/kit.webp", width: 1440, height: 771, alt: "An Again tote bag and a white Again T-shirt", caption: "A tote and a tee." },
+    ],
+    shots: [{ src: "/projects/again/app.webp", width: 1440, height: 874, caption: "The app" }],
+    shotsTitle: "",
+    shotsIntro: "",
+    process: {
+      title: "One rule, carried through everything.",
+      intro: "Each step had to come from the same idea: same lift, a bit more.",
+      steps: [
+        { title: "Four logo ideas", lead: "Two were dropped, two were joined into one.", text: "Overload became the wordmark and Double up became the symbol.", tags: ["Logo"] },
+        { title: "The typeface", lead: "Drawn on the logo's shapes. Type any word and the last letter takes the most weight.", text: "Five named weights and everything in between.", tags: ["Type"] },
+        { title: "The app", lead: "One big number and one big button, on phone and watch.", text: "Tabs for today, progress and bests, plus widgets and the Dynamic Island.", tags: ["Product design"] },
+        { title: "The film", lead: "The logo makes every cut.", text: "The arrows and letters move the pictures.", tags: ["Motion"] },
+        { title: "The website", lead: "Type your last squat and every page uses your number.", text: "Built in Astro and live on Cloudflare.", tags: ["Astro", "Cloudflare"] },
+        { title: "The guidelines", lead: "The rules in 25 pages, so someone else can use it.", text: "Logo, colour, type, voice, photos, app and motion.", tags: ["Guidelines"] },
+      ],
+    },
+    description: "A concept brand for strength training: a wordmark where every letter is heavier than the last, a custom typeface, an app prototype for phone and watch, a film, a live website and guidelines.",
   },
 ];
 

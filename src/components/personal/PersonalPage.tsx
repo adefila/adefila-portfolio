@@ -24,12 +24,13 @@ const PROCESS: Row[] = [
 // The work on show, in order, with the one line under each picture: what it was, then what it did. Everything is from the case study record.
 const CLIENT: { title: string; note: string; half?: boolean }[] = [
   { title: "Baton", note: "My own product, designed and built. Clients edit their live website, developers stay in control." },
-  { title: "BookedEZ", note: "Events app, live on the App Store and Google Play. $10K+ paid out in under a month." },
-  { title: "DLP Africa", note: "Telecom website in Ghana. 12 pages designed, built and live in four weeks." },
+  { title: "BookedEZ", note: "Events app, live on the App Store and Google Play. $10K+ paid out in under a month.", half: true },
+  { title: "DLP Africa", note: "Telecom website in Ghana. 12 pages designed, built and live in four weeks.", half: true },
   { title: "The Initial", note: "Agency landing page. 5+ new clients from one page.", half: true },
-  { title: "Leadopo", note: "Lead generation site, fixed in every language it runs in.", half: true },
+  { title: "Leadopo", note: "Lead generation site, fixed in every language.", half: true },
 ];
 const CONCEPTS: typeof CLIENT = [
+  { title: "Again", note: "A strength brand where every letter is heavier than the last. Logo, typeface, app, film and website." },
   { title: "Triadra", note: "Security reviews, answered. Brand identity and website.", half: true },
   { title: "Duefold", note: "An AI agent that chases invoices. Brand kit and website.", half: true },
 ];
@@ -80,11 +81,12 @@ const detailFor = (title: string): Detail | undefined => {
     facts: c.facts.filter(([k]) => k !== "Client" && k !== "Status"),
     brief: c.brief,
     did: c.did,
+    gallery: c.gallery,
     constraint: c.constraint,
     steps: c.process?.steps.map((s) => ({ title: s.title, lead: s.lead })),
     decisions: c.decisions,
     result: c.outcome ?? metricText(c.metric),
-    metrics: [c.metric, ...(c.extraMetrics ?? [])].map(metricText),
+    metrics: [c.metric, ...(c.extraMetrics ?? [])].filter((m) => !c.outcome || m.value !== undefined || /\d/.test(m.text ?? "")).map(metricText),
     quote: c.quote,
     closing: c.closing,
     links: c.site ? [{ label: "Visit the site", href: c.site, external: true }] : undefined,

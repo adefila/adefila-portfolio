@@ -1,6 +1,7 @@
 "use client";
 import { useId, useState } from "react";
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ArrowUpRight } from "@carbon/icons-react";
 
@@ -51,6 +52,7 @@ export type Detail = {
   brief: string;
   did: string;
   constraint?: string;
+  gallery?: { src: string; width: number; height: number; alt: string; caption?: string; half?: boolean; film?: string }[];
   steps?: { title: string; lead?: string }[];
   decisions?: { title: string; body: string }[];
   result: string;
@@ -73,6 +75,18 @@ export function DetailView({ detail }: { detail: Detail }) {
         )}
         <div><h4>The brief</h4><p>{detail.brief}</p></div>
         <div><h4>What I did</h4><p>{detail.did}</p>{detail.constraint && <p className="pp-sub">{detail.constraint}</p>}</div>
+        {detail.gallery && (
+          <div className="pp-gal">
+            {detail.gallery.map((g) => (
+              <figure key={g.src} className={g.half ? "pp-gal-half" : undefined}>
+                {g.film
+                  ? <video src={g.film} poster={g.src} width={g.width} height={g.height} controls playsInline preload="none" aria-label={g.alt} />
+                  : <Image src={g.src} alt={g.alt} width={g.width} height={g.height} unoptimized loading="lazy" />}
+                {g.caption && <figcaption>{g.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
         {detail.steps && (
           <div>
             <h4>The process</h4>
@@ -92,7 +106,7 @@ export function DetailView({ detail }: { detail: Detail }) {
         <div>
           <h4>The result</h4>
           <p>{detail.result}</p>
-          {detail.metrics && <p className="pp-metrics">{detail.metrics.map((m) => <span key={m}>{m}</span>)}</p>}
+          {!!detail.metrics?.length && <p className="pp-metrics">{detail.metrics.map((m) => <span key={m}>{m}</span>)}</p>}
           {detail.closing && <p className="pp-sub">{detail.closing}</p>}
         </div>
         {detail.quote && (
@@ -209,6 +223,12 @@ export const PP_CSS = `
   .pp-steps { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
   .pp-steps li { font-family: var(--font-inter); font-size: 15px; line-height: 1.6; letter-spacing: -0.15px; color: var(--fg-secondary); }
   .pp-steps b { font-weight: 500; color: var(--fg); }
+  .pp-gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; margin: 6px 0; }
+  .pp-gal figure { margin: 0; grid-column: 1 / -1; }
+  .pp-gal .pp-gal-half { grid-column: span 1; }
+  .pp-gal img, .pp-gal video { display: block; width: 100%; height: auto; border-radius: 6px; }
+  .pp-gal-half img { aspect-ratio: 3 / 2; object-fit: cover; }
+  .pp-gal figcaption { margin-top: 8px; font-family: var(--font-inter); font-size: 14px; line-height: 1.5; color: var(--fg-muted); }
   .pp-metrics { display: flex; flex-wrap: wrap; gap: 6px 20px; }
   .pp-metrics span { font-family: var(--font-poppins); font-size: 17px; letter-spacing: -0.02em; color: var(--fg); }
   .pp-quote-in { margin: 0; padding-left: 16px; border-left: 2px solid var(--accent-purple); }

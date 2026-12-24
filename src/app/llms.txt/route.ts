@@ -19,6 +19,7 @@ const BODY = `# Samuel Adefila
 - Leadopo: multilingual styles fixed across every language version.
 - BookedEZ: events marketplace app, $10K+ paid out in under a month.
 - Neetly: laundry app UI/UX.
+- Again, Triadra and Duefold: concept brands on my own brief, from logo to live website. Not client work.
 
 ## Experience
 - Web developer and Framer designer, self-employed (2020 to now)

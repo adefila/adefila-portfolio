@@ -8,6 +8,7 @@ export const CASE_STUDIES: Record<string, string> = {
   BookedEZ: "/case-studies/bookedez",
   Triadra: "/case-studies/triadra",
   Duefold: "/case-studies/duefold",
+  Again: "/case-studies/again",
 };
 
 // The one line shown for each case study in the "More work" list at the end of every case study page.
@@ -19,4 +20,5 @@ export const CASE_SUMMARY: Record<string, string> = {
   BookedEZ: "Events marketplace · $10K+ paid out in under a month",
   Triadra: "B2B SaaS · concept brand, from logo to website",
   Duefold: "AI collections agent · brand kit and 14-section site",
+  Again: "Strength training · concept brand, typeface, app and website",
 };
