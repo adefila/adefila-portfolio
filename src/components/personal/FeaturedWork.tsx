@@ -8,7 +8,7 @@ import CaseOverlay from "@/components/personal/CaseOverlay";
 import type { Cover, From } from "@/components/personal/CaseOverlay";
 import type { Detail } from "@/components/personal/ui";
 
-// The work, shown. Every picture is a studio shot (Again is a photo with its logo), rendered with Blender from Practice/portfolio-shots.
+// The work, shown. Every picture is a studio shot (Again and Unmown are photos with their logos), rendered with Blender from Practice/portfolio-shots.
 // One wide opener, then two uneven columns that travel at different speeds. Point at a picture and the real thing takes its place: the
 // website scrolls by, the app's screens slide past, the film plays. Press it and it flies up into its case study.
 export type Work = { key: string; title: string; note: string; detail?: Detail; half?: boolean };
@@ -21,6 +21,7 @@ const TILES: Record<string, Tile> = {
   "The Initial": { shot: "the-initial", alt: "The Initial's landing page on a laptop and a phone", live: { page: "the-initial" } },
   Leadopo: { shot: "leadopo-tall", tall: true, cover: "leadopo", alt: "Leadopo's home page on two phones, one in English and one in Czech", live: { page: "leadopo" } },
   Again: { shot: "again", alt: "The Again wordmark painted in red on a gym wall, above a row of kettlebells", live: { film: "https://again-website.samuel-cb7.workers.dev/film/again.mp4" } },
+  Unmown: { shot: "unmown", alt: "A yellow and white van with the Unmown wordmark on its side, parked in open country", live: { film: "/projects/unmown/film.mp4" } },
   Triadra: { shot: "triadra", alt: "The Triadra concept website on a laptop: Security reviews, answered", live: { page: "triadra" } },
   Duefold: { shot: "duefold", alt: "The Duefold concept website on a laptop: Get paid on time, never chase an invoice again", live: { page: "duefold" } },
 };
@@ -136,7 +137,7 @@ export default function FeaturedWork({ client, concepts }: { client: Work[]; con
     <section id="work" className="fw" aria-label="Work">
       <style>{TILE_CSS + CSS}</style>
       {set(client)}
-      <p className="fw-head">Three brands I made on my own brief, from the logo to the finished website. Concepts, not client work.</p>
+      <p className="fw-head">Four brands I made on my own brief, from the logo to the finished website. Concepts, not client work.</p>
       {set(concepts)}
       <AnimatePresence>
         {open && work && next && (

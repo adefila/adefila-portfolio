@@ -31,6 +31,7 @@ const CLIENT: { title: string; note: string; half?: boolean }[] = [
 ];
 const CONCEPTS: typeof CLIENT = [
   { title: "Again", note: "A strength brand where every letter is heavier than the last. Logo, typeface, app, film and website." },
+  { title: "Unmown", note: "A nature brand that turns mown lawns into wildflower meadows. Logo, seed packets, film and website." },
   { title: "Triadra", note: "Security reviews, answered. Brand identity and website.", half: true },
   { title: "Duefold", note: "An AI agent that chases invoices. Brand kit and website.", half: true },
 ];

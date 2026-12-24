@@ -9,6 +9,7 @@ export const CASE_STUDIES: Record<string, string> = {
   Triadra: "/case-studies/triadra",
   Duefold: "/case-studies/duefold",
   Again: "/case-studies/again",
+  Unmown: "/case-studies/unmown",
 };
 
 // The one line shown for each case study in the "More work" list at the end of every case study page.
@@ -21,4 +22,5 @@ export const CASE_SUMMARY: Record<string, string> = {
   Triadra: "B2B SaaS · concept brand, from logo to website",
   Duefold: "AI collections agent · brand kit and 14-section site",
   Again: "Strength training · concept brand, typeface, app and website",
+  Unmown: "Wildflower meadows · concept brand, seed packets, film and website",
 };
