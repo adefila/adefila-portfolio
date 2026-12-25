@@ -1,4 +1,5 @@
 "use client";
+import { GLIDE } from "@/components/personal/glide";
 import { useId, useState } from "react";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -178,7 +179,7 @@ export function IndexList({ rows }: { rows: Row[] }) {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ height: { type: "spring", stiffness: 260, damping: 32 }, opacity: { duration: 0.25 } }}
+                  transition={{ height: { duration: 0.6, ease: GLIDE }, opacity: { duration: 0.45, ease: "easeInOut" } }}
                 >
                   <DetailView detail={r.detail} />
                 </motion.div>

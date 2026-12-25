@@ -29,6 +29,11 @@ const TILES: Record<string, Tile> = {
   Triadra: { shot: `${R}triadra-stone.webp`, alt: "The Triadra concept website on a laptop, on a block of marble", live: { page: "triadra" } },
   Duefold: { shot: `${R}duefold-table.webp`, alt: "The Duefold concept website on a laptop, on a kitchen table beside two unpaid invoices", live: { page: "duefold" } },
 };
+// The open story is a step of its own in the browser's history. The page stays where the story leaves it, not where the browser remembers it.
+function stepIn() {
+  window.history.scrollRestoration = "manual";
+  window.history.pushState({ ...window.history.state }, "");
+}
 const coverOf = (title: string): Cover => {
   const t = TILES[title];
   return t ? { src: shotSrc(t.cover ?? t.shot), alt: t.alt } : { src: `${H}baton-editor.webp`, alt: "Baton's editor on a laptop" };
@@ -109,14 +114,14 @@ export default function FeaturedWork({ client, concepts }: { client: Work[]; con
     const pic = el.closest(".fw-item")?.querySelector(".fw-pic");
     const img = pic?.querySelector<HTMLImageElement>('[data-on="true"] > img') ?? pic?.querySelector("img");
     const r = pic?.getBoundingClientRect();
-    window.history.pushState({ ...window.history.state }, "");
+    stepIn();
     setOpen({ i: all.indexOf(w), from: r && img && !reduced ? { left: r.left, top: r.top, width: r.width, height: r.height, src: new URL(img.src).pathname } : null });
   };
 
   const item = (w: Work) => {
     const tile = TILES[w.title];
     return (
-      <motion.article key={w.key} className="fw-item" style={{ "--n": all.indexOf(w) } as React.CSSProperties}
+      <motion.article key={w.key} data-work={w.key} className="fw-item" style={{ "--n": all.indexOf(w) } as React.CSSProperties}
         onClick={(e) => { const t = e.target as Element; if (t.closest(".fw-pic, .fw-cap")) show(w, t); }}
         initial={{ y: 24 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: "0px 0px -6% 0px" }} transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}>
         {tile ? <Shot tile={tile} half={w.half} held={!!open} /> : <BatonScene />}
