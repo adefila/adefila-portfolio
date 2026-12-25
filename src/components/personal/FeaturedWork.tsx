@@ -8,7 +8,7 @@ import CaseOverlay from "@/components/personal/CaseOverlay";
 import type { Cover, From } from "@/components/personal/CaseOverlay";
 import type { Detail } from "@/components/personal/ui";
 
-// The work, shown. Every picture is a device in a room (Again and Unmown are photos with their logos), rendered with Blender from Practice/portfolio-shots.
+// The work, shown. Every picture is a device in a room (Again, Unmown, Before Rain and Butterside are photos with their logos), rendered with Blender from Practice/portfolio-shots.
 // The other room picture of each pair closes its case study (`rooms` in caseStudyData.ts).
 // One wide opener, then two uneven columns that travel at different speeds. Point at a picture and the real thing takes its place: the
 // website scrolls by, the app's screens slide past, the film plays. Press it and it flies up into its case study.
@@ -24,6 +24,8 @@ const TILES: Record<string, Tile> = {
   Leadopo: { shot: `${R}leadopo-chair.webp`, alt: "Leadopo's home page on a laptop, resting on a blue velvet armchair", live: { page: "leadopo" } },
   Again: { shot: "again", alt: "The Again wordmark painted in red on a gym wall, above a row of kettlebells", live: { film: "https://again-website.samuel-cb7.workers.dev/film/again.mp4" } },
   Unmown: { shot: "unmown", alt: "A yellow and white van with the Unmown wordmark on its side, parked in open country", live: { film: "/projects/unmown/film.mp4" } },
+  "Before Rain": { shot: "before-rain", cover: "before-rain-wide", alt: "A green van with the Before Rain logo and the words Fixed in March, Dry in June, parked by a brick building", live: { film: "/projects/before-rain/tile.mp4" } },
+  Butterside: { shot: "butterside", cover: "butterside-wide", alt: "A yellow billboard that says Some days land butter side down, with the Butterside toast symbol", live: { film: "/projects/butterside/tile.mp4" } },
   Triadra: { shot: `${R}triadra-stone.webp`, alt: "The Triadra concept website on a laptop, on a block of marble", live: { page: "triadra" } },
   Duefold: { shot: `${R}duefold-table.webp`, alt: "The Duefold concept website on a laptop, on a kitchen table beside two unpaid invoices", live: { page: "duefold" } },
 };
@@ -139,7 +141,7 @@ export default function FeaturedWork({ client, concepts }: { client: Work[]; con
     <section id="work" className="fw" aria-label="Work">
       <style>{TILE_CSS + CSS}</style>
       {set(client)}
-      <p className="fw-head">Four brands I made on my own brief, from the logo to the finished website. Concepts, not client work.</p>
+      <p className="fw-head">Six brands I made on my own brief, each one starting with the logo. Concepts, not client work.</p>
       {set(concepts)}
       <AnimatePresence>
         {open && work && next && (

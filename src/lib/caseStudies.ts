@@ -10,6 +10,8 @@ export const CASE_STUDIES: Record<string, string> = {
   Duefold: "/case-studies/duefold",
   Again: "/case-studies/again",
   Unmown: "/case-studies/unmown",
+  "Before Rain": "/case-studies/before-rain",
+  Butterside: "/case-studies/butterside",
 };
 
 // The one line shown for each case study in the "More work" list at the end of every case study page.
@@ -23,4 +25,6 @@ export const CASE_SUMMARY: Record<string, string> = {
   Duefold: "AI collections agent · brand kit and 14-section site",
   Again: "Strength training · concept brand, typeface, app and website",
   Unmown: "Wildflower meadows · concept brand, seed packets, film and website",
+  "Before Rain": "Roof care · concept brand, logo, van and film",
+  Butterside: "Insurance · concept brand, logo, voice and film",
 };
