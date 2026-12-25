@@ -7,14 +7,14 @@ import { Columns, Shot, TILE_CSS } from "@/components/WorkTiles";
 import type { Tile } from "@/components/WorkTiles";
 import { useLang } from "@/context/LangContext";
 
-// Work for the business site (web.adefilasamuel.com), in the same tiles as the personal site: studio shots in two uneven columns, and the
+// Work for the business site (web.adefilasamuel.com), in the same tiles as the personal site: room pictures where they exist and studio shots for the rest, in two uneven columns, and the
 // real website scrolling in place of the shot while it is pointed at (or mid-screen on a phone). Each opens the live site.
 // Client websites only, then Again, my own concept, whose line says so.
 const LAPTOP = (title: string) => `The ${title} website on a laptop`;
 const WORK: { title: string; line?: string; href?: string; wide?: boolean; tile: Tile }[] = [
-  { title: "DLP Africa", line: "biz.work.dlp", tile: { shot: "dlp-africa-half", alt: "The DLP Africa website on a laptop and two phones", live: { page: "dlp-africa" } } },
-  { title: "The Initial", line: "biz.work.initial", tile: { shot: "the-initial", alt: "The Initial's landing page on a laptop and a phone", live: { page: "the-initial" } } },
-  { title: "Leadopo", line: "biz.work.leadopo", tile: { shot: "leadopo-tall", tall: true, alt: "Leadopo's home page on two phones, one in English and one in Czech", live: { page: "leadopo" } } },
+  { title: "DLP Africa", line: "biz.work.dlp", tile: { shot: "/projects/rooms/dlp-table.webp", alt: "The DLP Africa website on a laptop, with a phone beside it, on a round wooden table next to a teal sofa", live: { page: "dlp-africa" } } },
+  { title: "The Initial", line: "biz.work.initial", tile: { shot: "/projects/rooms/initial-desk.webp", alt: "The Initial's landing page on a laptop and a phone, on a dark wooden desk with a lamp on", live: { page: "the-initial" } } },
+  { title: "Leadopo", line: "biz.work.leadopo", tile: { shot: "/projects/rooms/leadopo-chair.webp", alt: "Leadopo's home page on a laptop, resting on a blue velvet armchair", live: { page: "leadopo" } } },
   { title: "BindHQ", line: "biz.work.bindhq", tile: { shot: "bindhq", alt: LAPTOP("BindHQ"), live: { page: "bindhq" } } },
   { title: "Upside ESG", tile: { shot: "upside-esg", alt: LAPTOP("Upside ESG"), live: { page: "upside-esg" } } },
   { title: "VPA London", tile: { shot: "vpa-london", alt: LAPTOP("VPA London"), live: { page: "vpa-london" } } },
