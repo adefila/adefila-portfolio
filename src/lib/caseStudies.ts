@@ -12,6 +12,7 @@ export const CASE_STUDIES: Record<string, string> = {
   Unmown: "/case-studies/unmown",
   "Before Rain": "/case-studies/before-rain",
   Butterside: "/case-studies/butterside",
+  Oyevane: "/case-studies/oyevane",
 };
 
 // The one line shown for each case study in the "More work" list at the end of every case study page.
@@ -27,4 +28,5 @@ export const CASE_SUMMARY: Record<string, string> = {
   Unmown: "Wildflower meadows · concept brand, seed packets, film and website",
   "Before Rain": "Roof care · concept brand, logo, van and film",
   Butterside: "Insurance · concept brand, logo, voice and film",
+  Oyevane: "Fashion house · concept brand, 3D collection, film and website",
 };

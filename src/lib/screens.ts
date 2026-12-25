@@ -51,4 +51,9 @@ export const SCREENS: Record<string, Screen[][][]> = {
     [[{ src: "/projects/screens/butterside-board.webp", width: 2200, height: 1100, alt: "The Butterside billboard: Some days land butter side down" }]],
     [[{ src: "/projects/screens/butterside-cover.webp", width: 780, height: 1092, alt: "The Butterside booklet cover: Your home cover, in plain words", phone: true }], [{ src: "/projects/screens/butterside-claim.webp", width: 780, height: 1628, alt: "The Butterside claim screen: It landed butter side down", phone: true }]],
   ],
+  "oyevane": [
+    [[{ src: "/projects/screens/oyevane-home.webp", width: 2200, height: 1375, alt: "Oyevane's home page, with its name across a cobalt gown" }]],
+    [[{ src: "/projects/screens/oyevane-two.webp", width: 1600, height: 1000, alt: "Oyevane: the Full Turn gown in its cobalt room" }], [{ src: "/projects/screens/oyevane-phone.webp", width: 780, height: 1688, alt: "Oyevane's collection page on a phone: From straight to a full turn", phone: true }]],
+    [[{ src: "/projects/screens/oyevane-phone-two.webp", width: 780, height: 1526, alt: "Oyevane: the Half Turn top on a phone", phone: true }], [{ src: "/projects/screens/oyevane-three.webp", width: 1600, height: 991, alt: "Oyevane: the first two rooms of the collection" }]],
+  ],
 };

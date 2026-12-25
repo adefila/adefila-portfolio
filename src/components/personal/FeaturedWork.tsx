@@ -8,7 +8,7 @@ import CaseOverlay from "@/components/personal/CaseOverlay";
 import type { Cover, From } from "@/components/personal/CaseOverlay";
 import type { Detail } from "@/components/personal/ui";
 
-// The work, shown. Every picture is a device in a room (Again, Unmown, Before Rain and Butterside are photos with their logos), rendered with Blender from Practice/portfolio-shots.
+// The work, shown. Every picture is a device in a room (Oyevane, Again, Unmown, Before Rain and Butterside are photos with their logos), rendered with Blender from Practice/portfolio-shots.
 // The other room picture of each pair closes its case study (`rooms` in caseStudyData.ts).
 // One wide opener, then two uneven columns that travel at different speeds. Point at a picture and the real thing takes its place: the
 // website scrolls by, the app's screens slide past, the film plays. Press it and it flies up into its case study.
@@ -22,6 +22,7 @@ const TILES: Record<string, Tile> = {
   "DLP Africa": { shot: `${R}dlp-table.webp`, alt: "The DLP Africa home page on a laptop, with a phone beside it, on a round wooden table next to a teal sofa", live: { page: "dlp-africa" } },
   "The Initial": { shot: `${R}initial-desk.webp`, alt: "The Initial's home page on a laptop and a phone, on a dark wooden desk with a lamp on", live: { page: "the-initial" } },
   Leadopo: { shot: `${R}leadopo-chair.webp`, alt: "Leadopo's home page on a laptop, resting on a blue velvet armchair", live: { page: "leadopo" } },
+  Oyevane: { shot: "oyevane", alt: "A woman in a blue patterned gele and a cobalt coat leaning out of a yellow Lagos bus, with the Oyevane wordmark across the picture", live: { film: "/projects/oyevane/tile.mp4" } },
   Again: { shot: "again", alt: "The Again wordmark painted in red on a gym wall, above a row of kettlebells", live: { film: "https://again-website.samuel-cb7.workers.dev/film/again.mp4" } },
   Unmown: { shot: "unmown", alt: "A yellow and white van with the Unmown wordmark on its side, parked in open country", live: { film: "/projects/unmown/film.mp4" } },
   "Before Rain": { shot: "before-rain", cover: "before-rain-wide", alt: "A green van with the Before Rain logo and the words Fixed in March, Dry in June, parked by a brick building", live: { film: "/projects/before-rain/tile.mp4" } },
@@ -155,7 +156,7 @@ export default function FeaturedWork({ client, concepts }: { client: Work[]; con
         <p>&ldquo;Samuel built my consultancy&rsquo;s landing page, and I&rsquo;ve found 5+ new clients through it.&rdquo;</p>
         <footer>Johnno Van Den Brink, The Initial Agency</footer>
       </blockquote>
-      <p className="fw-head">Six brands I made on my own brief, each one starting with the logo. Concepts, not client work.</p>
+      <p className="fw-head">Seven brands I made on my own brief, each one starting with the logo. Concepts, not client work.</p>
       {set(concepts)}
       <AnimatePresence>
         {open && work && next && (

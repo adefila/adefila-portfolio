@@ -31,6 +31,7 @@ const CLIENT: { title: string; note: string; half?: boolean }[] = [
   { title: "Leadopo", note: "Lead generation site, fixed in every language.", half: true },
 ];
 const CONCEPTS: typeof CLIENT = [
+  { title: "Oyevane", note: "A Lagos fashion house built on one turn, like a gele. Logo, 3D collection, film and website." },
   { title: "Again", note: "A strength brand where every letter is heavier than the last. Logo, typeface, app, film and website.", half: true },
   { title: "Unmown", note: "A nature brand that turns mown lawns into wildflower meadows. Logo, seed packets, film and website.", half: true },
   { title: "Triadra", note: "Security reviews, answered. Brand identity and website.", half: true },
