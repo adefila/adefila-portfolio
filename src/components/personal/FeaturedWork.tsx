@@ -2,32 +2,34 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "@carbon/icons-react";
-import { Columns, Pic, Shot, TILE_CSS } from "@/components/WorkTiles";
+import { Columns, Pic, Shot, TILE_CSS, shotSrc } from "@/components/WorkTiles";
 import type { Tile } from "@/components/WorkTiles";
 import CaseOverlay from "@/components/personal/CaseOverlay";
 import type { Cover, From } from "@/components/personal/CaseOverlay";
 import type { Detail } from "@/components/personal/ui";
 
-// The work, shown. Every picture is a studio shot (Again and Unmown are photos with their logos), rendered with Blender from Practice/portfolio-shots.
+// The work, shown. Every picture is a device in a room (Again and Unmown are photos with their logos), rendered with Blender from Practice/portfolio-shots.
+// The other room picture of each pair closes its case study (`rooms` in caseStudyData.ts).
 // One wide opener, then two uneven columns that travel at different speeds. Point at a picture and the real thing takes its place: the
 // website scrolls by, the app's screens slide past, the film plays. Press it and it flies up into its case study.
 export type Work = { key: string; title: string; note: string; detail?: Detail; half?: boolean };
 
 const H = "/projects/home/";
+const R = "/projects/rooms/";
 
 const TILES: Record<string, Tile> = {
-  BookedEZ: { shot: "bookedez-tall", tall: true, cover: "bookedez", alt: "Two phones showing BookedEZ: the requests to play an event, and the artist ready to book", live: { screens: ["bookedez-post-event", "bookedez-pending-requests", "bookedez-artist-details"] } },
-  "DLP Africa": { shot: "dlp-africa-half", cover: "dlp-africa", alt: "The DLP Africa website: the home page on a laptop, two product pages on phones", live: { page: "dlp-africa" } },
-  "The Initial": { shot: "the-initial", alt: "The Initial's landing page on a laptop and a phone", live: { page: "the-initial" } },
-  Leadopo: { shot: "leadopo-tall", tall: true, cover: "leadopo", alt: "Leadopo's home page on two phones, one in English and one in Czech", live: { page: "leadopo" } },
+  BookedEZ: { shot: `${R}bookedez-seat.webp`, alt: "The Pending requests screen of BookedEZ on a phone, left on a red theatre seat", live: { screens: ["bookedez-post-event", "bookedez-pending-requests", "bookedez-artist-details"] } },
+  "DLP Africa": { shot: `${R}dlp-table.webp`, alt: "The DLP Africa home page on a laptop, with a phone beside it, on a round wooden table next to a teal sofa", live: { page: "dlp-africa" } },
+  "The Initial": { shot: `${R}initial-desk.webp`, alt: "The Initial's home page on a laptop and a phone, on a dark wooden desk with a lamp on", live: { page: "the-initial" } },
+  Leadopo: { shot: `${R}leadopo-chair.webp`, alt: "Leadopo's home page on a laptop, resting on a blue velvet armchair", live: { page: "leadopo" } },
   Again: { shot: "again", alt: "The Again wordmark painted in red on a gym wall, above a row of kettlebells", live: { film: "https://again-website.samuel-cb7.workers.dev/film/again.mp4" } },
   Unmown: { shot: "unmown", alt: "A yellow and white van with the Unmown wordmark on its side, parked in open country", live: { film: "/projects/unmown/film.mp4" } },
-  Triadra: { shot: "triadra", alt: "The Triadra concept website on a laptop: Security reviews, answered", live: { page: "triadra" } },
-  Duefold: { shot: "duefold", alt: "The Duefold concept website on a laptop: Get paid on time, never chase an invoice again", live: { page: "duefold" } },
+  Triadra: { shot: `${R}triadra-stone.webp`, alt: "The Triadra concept website on a laptop, on a block of marble", live: { page: "triadra" } },
+  Duefold: { shot: `${R}duefold-table.webp`, alt: "The Duefold concept website on a laptop, on a kitchen table beside two unpaid invoices", live: { page: "duefold" } },
 };
 const coverOf = (title: string): Cover => {
   const t = TILES[title];
-  return t ? { src: `${H}${t.cover ?? t.shot}.webp`, alt: t.alt } : { src: `${H}baton-editor.webp`, alt: "Baton's editor on a laptop" };
+  return t ? { src: shotSrc(t.cover ?? t.shot), alt: t.alt } : { src: `${H}baton-editor.webp`, alt: "Baton's editor on a laptop" };
 };
 
 const BATON = [

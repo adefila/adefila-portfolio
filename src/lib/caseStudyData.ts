@@ -45,7 +45,7 @@ export type CaseStudy = {
     | { kind: "devices"; laptop: { src: string; alt: string }; phones: { src: string; alt: string }[] };
   // Still pictures of an app or product, shown with the work (for example the screens of a web app).
   stills?: { src: string; width: number; height: number; alt: string; caption: string }[];
-  // The work out in the world: a pair of room pictures, shown full width at the end of the story (made in Practice/portfolio-shots/rooms.py)
+  // The work out in the world: a room picture, shown full width at the end of the story. The cover is the other of the pair, set in FeaturedWork.tsx (made in Practice/portfolio-shots/rooms.py)
   rooms?: { src: string; width: number; height: number; alt: string }[];
   // Pictures and one film shown inside the opened story, in order. `half` puts two side by side.
   gallery?: { src: string; width: number; height: number; alt: string; caption?: string; half?: boolean; film?: string }[];
@@ -109,7 +109,6 @@ export const CASE_STUDY_DATA: CaseStudy[] = [
     closing: "The website went live in four weeks with a walkthrough video and a handover document, so DLP Africa's team, technical or not, can look after it themselves.",
     site: "https://dlp.africa/",
     rooms: [
-      { src: "/projects/rooms/dlp-table.webp", width: 1360, height: 1020, alt: "The DLP Africa home page on a laptop, with a phone beside it, on a round wooden table next to a teal sofa" },
       { src: "/projects/rooms/dlp-sofa.webp", width: 1360, height: 1020, alt: "The DLP Africa products page on a phone, left on a teal velvet sofa" },
     ],
     hero: {
@@ -295,6 +294,9 @@ export const CASE_STUDY_DATA: CaseStudy[] = [
     outcome: "One landing page brought in 5+ new clients.",
     quote: { text: en("testimonials.t2"), by: "Johnno Van Den Brink", role: "The Initial Agency" },
     site: "https://the-initial.com/",
+    rooms: [
+      { src: "/projects/rooms/initial-chair.webp", width: 1360, height: 1020, alt: "The Initial's home page on a phone, on a dark leather chair" },
+    ],
     hero: { kind: "devices", laptop: { src: "/projects/case/the-initial/hero-home-desktop.webp", alt: "The Initial's home page on a laptop, navigation bar included: a dark, minimal landing page with a call to action and four proof points" }, phones: [{ src: "/projects/case/the-initial/hero-home-mobile.webp", alt: "The same page on a phone" }] },
     shotsTitle: "",
     shotsIntro: "",
@@ -359,6 +361,9 @@ export const CASE_STUDY_DATA: CaseStudy[] = [
     outcome: "Every language version displays correctly again.",
     quote: { text: en("testimonials.t4"), by: "Michal Kouril", role: "Leadopo" },
     site: "https://www.leadopo.com/",
+    rooms: [
+      { src: "/projects/rooms/leadopo-bench.webp", width: 1360, height: 1020, alt: "Leadopo's home page on two phones, one in English and one in Czech, on a pale wooden bench" },
+    ],
     hero: { kind: "devices", laptop: { src: "/projects/case/leadopo/hero-english-desktop.webp", alt: "Leadopo's English home page on a laptop, navigation bar included: We generate converting leads, on a bright blue background" }, phones: [{ src: "/projects/case/leadopo/hero-english-mobile.webp", alt: "The same page on a phone" }] },
     shotsTitle: "",
     shotsIntro: "",
@@ -425,7 +430,7 @@ export const CASE_STUDY_DATA: CaseStudy[] = [
     video: { src: "/davonte-wheeler.mp4", poster: "/davonte-wheeler-poster.jpg", by: "Davonte Wheeler", role: "CEO · BookedEZ LLC", length: "1:40" },
     outcome: "Within a month, the app was in people's hands and money was moving through it.",
     rooms: [
-      { src: "/projects/rooms/bookedez-seat.webp", width: 1360, height: 1020, alt: "The Pending requests screen of BookedEZ on a phone, left on a red theatre seat" },
+      { src: "/projects/rooms/bookedez-arm.webp", width: 1360, height: 1020, alt: "An artist's page in BookedEZ on a phone, on the wooden arm between two theatre seats" },
     ],
     hero: { kind: "design", src: "/projects/design/bookedez.jpg", size: 2000, alt: "BookedEZ's dark-mode mobile app: profiles, membership tiers and the booking flow", panel: "#18181a" },
     shots: [],
@@ -511,6 +516,9 @@ export const CASE_STUDY_DATA: CaseStudy[] = [
     outcome: "A complete identity, product screens and a live website, all from one idea.",
     closing: "Triadra is a concept: no client, no sales figures. It shows how one idea can run through a logo, a colour system, a type system, product icons, a trust page, a 15-second logo film and a website.",
     site: "https://triadra.framer.ai/",
+    rooms: [
+      { src: "/projects/rooms/triadra-close.webp", width: 1360, height: 1020, alt: "The Triadra website on a laptop, close up: Security reviews, answered" },
+    ],
     hero: { kind: "design", src: "/projects/design/triadra.jpg", size: 2000, alt: "The Triadra website on a laptop: Security reviews, answered, with a live review of 240 questions below", panel: "#2340f5" },
     shots: [],
     shotsTitle: "",
@@ -590,6 +598,9 @@ export const CASE_STUDY_DATA: CaseStudy[] = [
     outcome: "A live site, a published Framer version and a set of six marketplace listing images.",
     closing: "Duefold is a concept product. The site runs on Cloudflare, and the Framer rebuild is published with a working pricing toggle, ROI sliders, a scroll story and a CMS blog.",
     site: "https://duefold.framer.ai/",
+    rooms: [
+      { src: "/projects/rooms/duefold-invoices.webp", width: 1360, height: 1020, alt: "Two unpaid invoices on a kitchen table, with the Duefold website open behind them" },
+    ],
     hero: { kind: "design", src: "/projects/design/duefold.jpg", size: 1600, alt: "The Duefold site on a laptop and a phone: Get paid on time, never chase an invoice again", panel: "#0b1f18" },
     shots: [],
     shotsTitle: "",

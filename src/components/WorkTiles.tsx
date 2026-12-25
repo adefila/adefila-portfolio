@@ -6,6 +6,8 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "fr
 
 // The work tiles both sites share: a studio shot that gives way to the real thing, and the two uneven columns they sit in.
 const H = "/projects/home/";
+// A shot is a file in projects/home, or a full path of its own
+export const shotSrc = (shot: string) => (shot.startsWith("/") ? shot : `${H}${shot}.webp`);
 const LIVE = "/projects/live/";
 
 export function Pic({ src, alt, w, h, className, eager }: { src: string; alt: string; w: number; h: number; className?: string; eager?: boolean }) {
@@ -56,7 +58,7 @@ export function Shot({ tile, half, held }: { tile: Tile; half?: boolean; held?: 
   const [w, h] = tile.tall ? [1080, 1350] : half ? [1360, 1020] : [1880, 1116];
   return (
     <div ref={ref} className={`fw-pic${tile.tall ? " fw-tall" : ""}`} onPointerEnter={enter} onPointerLeave={(e) => { if (e.pointerType === "mouse") setOn(false); }}>
-      <Pic src={`${H}${tile.shot}.webp`} alt={tile.alt} w={w} h={h} />
+      <Pic src={shotSrc(tile.shot)} alt={tile.alt} w={w} h={h} />
       {asked && tile.live && <Live live={tile.live} on={on && !held} />}
     </div>
   );
