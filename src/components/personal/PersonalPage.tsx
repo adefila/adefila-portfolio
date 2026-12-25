@@ -12,6 +12,7 @@ import type { Work } from "@/components/personal/FeaturedWork";
 import { CASE_STUDIES } from "@/lib/caseStudies";
 import { BOOKING_URL } from "@/lib/booking";
 import { CASE_STUDY_DATA } from "@/lib/caseStudyData";
+import { SCREENS } from "@/lib/screens";
 
 // The personal site (adefilasamuel.com), written for people hiring: one narrow column of plain text and index rows.
 // No boxes, no dividers: spacing separates the blocks. Motion is framer-motion springs, kept small (see ui.tsx). English only.
@@ -86,6 +87,7 @@ const detailFor = (title: string): Detail | undefined => {
     did: c.did,
     gallery: c.gallery,
     rooms: c.rooms,
+    screens: SCREENS[c.slug],
     constraint: c.constraint,
     steps: c.process?.steps.map((s) => ({ title: s.title, lead: s.lead })),
     decisions: c.decisions,

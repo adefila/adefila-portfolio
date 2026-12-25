@@ -5,6 +5,7 @@ import Image from "next/image";
 import { animate, motion, usePresence, useReducedMotion } from "framer-motion";
 import { Close } from "@carbon/icons-react";
 import { DetailView } from "@/components/personal/ui";
+import { Screens } from "@/components/personal/Screens";
 import type { Work } from "@/components/personal/FeaturedWork";
 import { GLIDE, between, boxOf, holdPage, part, screenBox } from "@/components/personal/glide";
 import type { Box } from "@/components/personal/glide";
@@ -160,6 +161,7 @@ export default function CaseOverlay({ work, cover, from, next, nextCover, onClos
               <header><h2>{work.title}</h2><p>{work.note}</p></header>
               <div>{work.detail && <DetailView detail={work.detail} />}</div>
             </motion.div>
+            {work.detail?.screens && <Screens rows={work.detail.screens} />}
             {work.detail?.rooms && (
               <div className="co-rooms">
                 {work.detail.rooms.map((r) => <Image key={r.src} src={r.src} alt={r.alt} width={r.width} height={r.height} unoptimized loading="lazy" />)}
@@ -198,7 +200,9 @@ const CSS = `
   .co-story header { position: sticky; top: 104px; }
   .co-story h2 { margin: 0; font-family: var(--font-poppins); font-weight: 400; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.045em !important; text-transform: none; color: var(--fg); }
   .co-story header p { margin: 18px 0 0; max-width: 34ch; font-family: var(--font-inter); font-size: 16px; line-height: 1.6; letter-spacing: -0.15px; color: var(--fg-secondary); }
-  .co-story:has(+ .co-rooms) { padding-bottom: 72px; }
+  .co-story:has(+ .co-rooms), .co-story:has(+ .co-screens) { padding-bottom: 72px; }
+  .co-screens { padding-bottom: 120px; }
+  .co-screens:has(+ .co-rooms) { padding-bottom: 16px; }
   .co-rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 120px; }
   .co-rooms img { display: block; width: 100%; height: auto; border-radius: 6px; }
   @media (min-width: 641px) { .co-rooms img:only-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: cover; } }
@@ -212,7 +216,8 @@ const CSS = `
     .co-bar, .co-in { padding-inline: 20px; }
     .co-story { grid-template-columns: minmax(0, 1fr); padding: 32px 0 72px; }
     .co-story header { position: static; }
-    .co-story:has(+ .co-rooms) { padding-bottom: 40px; }
+    .co-story:has(+ .co-rooms), .co-story:has(+ .co-screens) { padding-bottom: 40px; }
+    .co-screens { padding-bottom: 72px; }
     .co-rooms { padding-bottom: 72px; }
     .co-hero { aspect-ratio: 4 / 3; }
     .co-next { grid-template-columns: minmax(0, 1fr); gap: 20px; height: auto; padding: 36px 20px 0; }

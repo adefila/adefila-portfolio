@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ArrowUpRight } from "@carbon/icons-react";
+import type { Screen } from "@/lib/screens";
 
 // Small pieces shared by the personal site: a block that settles in as it enters the screen, a button whose label rolls on hover,
 // and an index list where a dot glides to the row you are on while the other rows step back. All motion is springs from
@@ -54,6 +55,8 @@ export type Detail = {
   did: string;
   constraint?: string;
   rooms?: { src: string; width: number; height: number; alt: string }[];
+  // Whole screens with no device around them, in rows (see src/lib/screens.ts)
+  screens?: Screen[][][];
   gallery?: { src: string; width: number; height: number; alt: string; caption?: string; half?: boolean; film?: string }[];
   steps?: { title: string; lead?: string }[];
   decisions?: { title: string; body: string }[];
