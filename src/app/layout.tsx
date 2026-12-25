@@ -12,9 +12,9 @@ const signature = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", varia
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://adefilasamuel.com"),
-  title: "Samuel Adefila | Product designer and Framer developer",
+  title: "Samuel Adefila | Design engineer, Framer and Next.js",
   description:
-    "Samuel Adefila is a product designer and Framer developer: UX and visual design in Figma, built in Framer, Next.js or custom code. Remote roles since 2020, Top Rated on Upwork. Open to work, remote or with relocation.",
+    "Samuel Adefila is a design engineer: product and web design in Figma, built in Framer, Next.js or custom code. Remote roles since 2020, Top Rated on Upwork. Open to work, remote or with relocation.",
   keywords: [
     "B2B website developer",
     "custom website development",
@@ -30,17 +30,17 @@ export const metadata: Metadata = {
     "Samuel Adefila",
   ],
   openGraph: {
-    title: "Samuel Adefila | Product designer and Framer developer",
+    title: "Samuel Adefila | Design engineer, Framer and Next.js",
     description:
-      "Product designer who ships in code. Figma, Framer and Next.js. Remote roles since 2020, Top Rated on Upwork with 100% job success. Open to work.",
+      "Design engineer. I design it, then I build it. Figma, Framer and Next.js. Remote roles since 2020, Top Rated on Upwork with 100% job success. Open to work.",
     type: "website",
     url: "https://adefilasamuel.com",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Samuel Adefila | Product designer and Framer developer",
+    title: "Samuel Adefila | Design engineer, Framer and Next.js",
     description:
-      "Product designer who ships in code. Open to work, remote or with relocation.",
+      "Design engineer. I design it, then I build it. Open to work, remote or with relocation.",
   },
   alternates: {
     canonical: "https://adefilasamuel.com",

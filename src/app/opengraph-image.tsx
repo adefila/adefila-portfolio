@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { PORTRAIT_DATA_URL, geistRegular } from "@/lib/ogAssets";
 
-export const alt = "Samuel Adefila, product designer and Framer developer in Lagos, open to work";
+export const alt = "Samuel Adefila, design engineer in Lagos, open to work";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -29,9 +29,9 @@ export default async function Image() {
           </div>
           <div style={{ display: "flex", fontSize: 24, color: "rgba(255,255,255,0.8)" }}>adefilasamuel.com</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 96, lineHeight: 1.03, letterSpacing: -4 }}>
-          <div style={{ display: "flex" }}>Product designer</div>
-          <div style={{ display: "flex" }}>who ships in code.</div>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 86, lineHeight: 1.08, letterSpacing: -3.6 }}>
+          <div style={{ display: "flex" }}>Design engineer.</div>
+          <div style={{ display: "flex" }}>I design it, then I build it.</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", borderBottom: line }}>
           {row("Top Rated on Upwork", "100% job success")}

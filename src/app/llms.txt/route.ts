@@ -2,10 +2,10 @@
 // See https://llmstxt.org. Everything here is also on the page itself.
 const BODY = `# Samuel Adefila
 
-> Product designer and Framer developer based in Lagos, Nigeria. UX and visual design in Figma, built in Framer, Next.js or custom code. Working remotely since 2020, Top Rated on Upwork with 100% Job Success across 50+ projects. Open to roles, remote or with relocation and visa sponsorship.
+> Design engineer based in Lagos, Nigeria. Product and web design in Figma, built in Framer, Next.js or custom code. Working remotely since 2020, Top Rated on Upwork with 100% Job Success across 50+ projects. Open to roles, remote or with relocation and visa sponsorship.
 
 ## About
-- [Home](https://adefilasamuel.com/): Intro, toolkit, process, selected work with short case studies, experience, and ways to get in touch.
+- [Home](https://adefilasamuel.com/): Intro, selected work with short case studies, experience, toolkit, process, and ways to get in touch.
 - [CV (PDF)](https://adefilasamuel.com/samuel-adefila-cv.pdf): Full CV with roles and results.
 
 ## What I do

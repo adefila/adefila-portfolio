@@ -5,14 +5,9 @@ import { motion } from "framer-motion";
 // A small table of contents pinned to the left edge, like the contents of a printed page: just the words, and a dot that glides to the
 // section you are reading. Only on wide screens, where there is room beside the column.
 const ITEMS: { id: string; label: string }[] = [
-  { id: "hero", label: "Intro" },
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
-  { id: "testimonials", label: "Kind words" },
-  { id: "toolkit", label: "Toolkit" },
-  { id: "process", label: "Process" },
-  { id: "gallery", label: "Gallery" },
-  { id: "books", label: "Books" },
+  { id: "more-about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -33,7 +28,7 @@ const CSS = `
 `;
 
 export default function PersonalToc() {
-  const [active, setActive] = useState("hero");
+  const [active, setActive] = useState("work");
   const [onPurple, setOnPurple] = useState(false);
   const lock = useRef<string | null>(null); // the item that was clicked: stays lit until the visitor scrolls by hand
   const [lit, setLit] = useState<string | null>(null); // a section still on screen above the end, kept in the bright colour (without the dot)
@@ -53,9 +48,9 @@ export default function PersonalToc() {
       }
       const next = atEnd ? ITEMS[ITEMS.length - 1].id : current;
       setActive(next);
-      // At the very bottom the dot belongs to Contact, but if Books is still on screen above it, its label stays lit as well
+      // At the very bottom the dot belongs to Contact, but if About is still on screen above it, its label stays lit as well
       const last = document.getElementById("books");
-      setLit(next === "contact" && last && last.getBoundingClientRect().bottom > window.innerHeight * 0.2 ? "books" : null);
+      setLit(next === "contact" && last && last.getBoundingClientRect().bottom > window.innerHeight * 0.2 ? "more-about" : null);
     };
     const onScroll = update;
     update();

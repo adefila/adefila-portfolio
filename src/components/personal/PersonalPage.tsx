@@ -31,12 +31,12 @@ const CLIENT: { title: string; note: string; half?: boolean }[] = [
   { title: "Leadopo", note: "Lead generation site, fixed in every language.", half: true },
 ];
 const CONCEPTS: typeof CLIENT = [
-  { title: "Again", note: "A strength brand where every letter is heavier than the last. Logo, typeface, app, film and website." },
-  { title: "Unmown", note: "A nature brand that turns mown lawns into wildflower meadows. Logo, seed packets, film and website." },
-  { title: "Before Rain", note: "Roof care where the name is the house. Logo, van, letterbox card and film.", half: true },
-  { title: "Butterside", note: "Insurance for days that land butter side down. Logo, voice, billboard and film.", half: true },
+  { title: "Again", note: "A strength brand where every letter is heavier than the last. Logo, typeface, app, film and website.", half: true },
+  { title: "Unmown", note: "A nature brand that turns mown lawns into wildflower meadows. Logo, seed packets, film and website.", half: true },
   { title: "Triadra", note: "Security reviews, answered. Brand identity and website.", half: true },
   { title: "Duefold", note: "An AI agent that chases invoices. Brand kit and website.", half: true },
+  { title: "Butterside", note: "Insurance for days that land butter side down. Logo, voice, billboard and film.", half: true },
+  { title: "Before Rain", note: "Roof care where the name is the house. Logo, van, letterbox card and film.", half: true },
 ];
 // Extra links, shown at the end of the opened case study
 const EXTRA: Record<string, { label: string; href: string }[]> = {
@@ -67,7 +67,6 @@ const BOOKS: Row[] = [
 
 // Each kind word in three parts: before, the part that is marked, after. The marked part is what the person is really saying.
 const QUOTES: { q: [string, string, string]; name: string; role: string }[] = [
-  { q: ["I've found ", "5+ new clients", " through it."], name: "Johnno Van Den Brink", role: "The Initial Agency" },
   { q: ["He consistently delivered ", "high-quality work on time", "."], name: "Nitin", role: "HitPay" },
   { q: ["He is ", "reliable, knowledgeable, patient and kind", "."], name: "Heather Burns", role: "Upside ESG" },
 ];
@@ -120,13 +119,13 @@ const CSS = `
   .pp-col { max-width: 720px; margin: 0 auto; }
   .pp h1 { font-family: var(--font-poppins); font-weight: 400; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.08; letter-spacing: -0.035em !important; color: var(--fg); }
   .pp-intro { margin-top: 16px; font-family: var(--font-inter); font-size: 17px; line-height: 1.65; letter-spacing: -0.15px; color: var(--fg-secondary); }
-  .pp-intro + .pp-intro { margin-top: 12px; }
+  .pp-intro .pp-link { white-space: nowrap; }
   .pp-link { color: var(--fg); text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 1px; transition: background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s ease; }
   .pp-link:hover { background-size: 0% 1px; background-position: 100% 100%; color: var(--accent-purple); }
   .pp-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
   .pp-block { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; margin-top: 64px; scroll-margin-top: 90px; align-items: baseline; }
-  #gallery > .pp-label { align-self: start; padding-top: 3px; }
+  #more-about > .pp-label { align-self: start; padding-top: 3px; }
   .pp-label { padding-top: 0; font-family: var(--font-inter); font-size: 14px; color: var(--fg-muted); }
   .pp-note { margin-bottom: 18px; font-family: var(--font-inter); font-size: 16px; line-height: 1.6; letter-spacing: -0.15px; color: var(--fg-secondary); }
   .pp-block-first { margin-top: 8px; }
@@ -161,7 +160,7 @@ const CSS = `
   .pp-strip-foot { max-width: 720px; margin: 64px auto 0; font-family: var(--font-inter); font-size: 13px; color: rgba(255, 255, 255, 0.9); }
   @media (max-width: 760px) { .pp-strip-in { grid-template-columns: 1fr; } }
   @media (max-width: 640px) { .pp { padding-top: 112px; } .pp-block { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 44px; } }
-  @media (max-width: 640px) { .pp-intro { margin-top: 14px; } .pp-intro + .pp-intro { margin-top: 10px; } .pp-cta { margin-top: 20px; } }
+  @media (max-width: 640px) { .pp-intro { margin-top: 14px; } .pp-cta { margin-top: 20px; } }
 `;
 
 export default function PersonalPage() {
@@ -189,14 +188,10 @@ export default function PersonalPage() {
       <style>{PP_CSS}</style>
       <style>{MICRO_CSS}</style>
       <div className="pp-col">
-        <Reveal now><h1>Product designer who ships in code.</h1></Reveal>
+        <Reveal now><h1>Design engineer. <br />I design it, then I build it.</h1></Reveal>
         <Reveal now delay={0.08}>
           <p className="pp-intro">
-            I design, prototype and help build web and mobile products: UX thinking and visual design, then Figma, Framer and Next.js,
-            with Claude Code and Cursor to get from idea to a working interface fast.
-          </p>
-          <p className="pp-intro">
-            I started with websites for small businesses, so I know a site has to work, not just look good.{" "}
+            I design web and mobile products, and build the websites myself in Framer and Next.js.{" "}
             <a className="pp-link" href={UPWORK} target="_blank" rel="noopener noreferrer">Top Rated on Upwork</a> and a{" "}
             <a className="pp-link" href="https://www.framer.com/@adefila-samuel/" target="_blank" rel="noopener noreferrer">Framer Expert</a>, with 100% Job Success across 50+ projects.
           </p>
@@ -263,7 +258,7 @@ export default function PersonalPage() {
           </div>
         </Reveal>
 
-        <Reveal id="gallery" className="pp-block">
+        <Reveal id="more-about" className="pp-block">
           <p className="pp-label">Gallery</p>
           <Gallery images={GALLERY} />
         </Reveal>
@@ -312,7 +307,7 @@ export default function PersonalPage() {
             </ul>
           </Reveal>
         </div>
-        <p className="pp-strip-foot">&copy; 2026 Samuel Adefila. Product designer and Framer developer, based in Lagos, Nigeria.</p>
+        <p className="pp-strip-foot">&copy; 2026 Samuel Adefila. Design engineer, based in Lagos, Nigeria.</p>
       </footer>
     </section>
   );

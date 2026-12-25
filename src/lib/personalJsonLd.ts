@@ -8,11 +8,11 @@ export const jsonLd = {
       name: "Samuel Adefila",
       alternateName: "Adefila Samuel",
       url: "https://adefilasamuel.com",
-      jobTitle: "B2B Website Developer",
+      jobTitle: "Design Engineer",
       description:
-        "B2B website developer based in Nigeria. Redesigns and rebuilds company websites in Framer or custom code (Next.js), with a CMS, tracked forms, SEO-safe redirects and a clean handover. Top Rated on Upwork with 100% Job Success.",
+        "Design engineer based in Lagos, Nigeria. Designs web and mobile products in Figma and builds websites in Framer and Next.js. Top Rated on Upwork with 100% Job Success.",
       homeLocation: { "@type": "Country", name: "Nigeria" },
-      knowsAbout: ["Web development", "Website design", "Framer", "Webflow", "Shopify", "Next.js", "UI/UX design"],
+      knowsAbout: ["Design engineering", "Product design", "Web development", "Website design", "Framer", "Webflow", "Shopify", "Next.js", "UI/UX design"],
       sameAs: [
         "https://www.linkedin.com/in/adefila-samuel-144448201/",
         "https://x.com/adeyemiS_",

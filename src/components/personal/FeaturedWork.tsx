@@ -81,6 +81,10 @@ const CSS = `
   @media (min-width: 1180px) { .fw { margin-left: 0; margin-right: calc(-1 * min(216px, 50vw - 390px)); } }
   .fw-head { max-width: 720px; margin: 8px 0 20px; font-family: var(--font-inter); font-size: 16px; line-height: 1.6; letter-spacing: -0.15px; color: var(--fg-secondary); }
 
+  .fw-quote { max-width: 720px; margin: 24px 0 88px; padding: 0; }
+  .fw-quote p { font-family: var(--font-poppins); font-weight: 400; font-size: clamp(24px, 3.1vw, 34px); line-height: 1.25; letter-spacing: -0.03em; color: var(--fg); text-wrap: balance; }
+  .fw-quote footer { margin-top: 16px; font-family: var(--font-inter); font-size: 15px; color: var(--fg-secondary); }
+
   .fw-baton .fw-pic { background: #1c1c1f; }
   .fw-baton-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .fw-baton-shot { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; }
@@ -92,6 +96,7 @@ const CSS = `
 
   @media (max-width: 640px) {
     .fw { margin-top: 48px; }
+    .fw-quote { margin: 8px 0 56px; }
     .fw-steps { gap: 16px; padding-top: 10px; }
     .fw-steps button { font-size: 14px; padding: 8px 0; }
   }
@@ -146,6 +151,10 @@ export default function FeaturedWork({ client, concepts }: { client: Work[]; con
     <section id="work" className="fw" aria-label="Work">
       <style>{TILE_CSS + CSS}</style>
       {set(client)}
+      <blockquote className="fw-quote">
+        <p>&ldquo;Samuel built my consultancy&rsquo;s landing page, and I&rsquo;ve found 5+ new clients through it.&rdquo;</p>
+        <footer>Johnno Van Den Brink, The Initial Agency</footer>
+      </blockquote>
       <p className="fw-head">Six brands I made on my own brief, each one starting with the logo. Concepts, not client work.</p>
       {set(concepts)}
       <AnimatePresence>
