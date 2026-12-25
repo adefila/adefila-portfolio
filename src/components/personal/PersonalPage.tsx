@@ -83,6 +83,7 @@ const detailFor = (title: string): Detail | undefined => {
     brief: c.brief,
     did: c.did,
     gallery: c.gallery,
+    rooms: c.rooms,
     constraint: c.constraint,
     steps: c.process?.steps.map((s) => ({ title: s.title, lead: s.lead })),
     decisions: c.decisions,

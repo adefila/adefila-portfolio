@@ -75,6 +75,11 @@ export default function CaseOverlay({ work, cover, from, next, nextCover, onClos
           <header><h2>{work.title}</h2><p>{work.note}</p></header>
           <div>{work.detail && <DetailView detail={work.detail} />}</div>
         </motion.div>
+        {work.detail?.rooms && (
+          <div className="co-rooms">
+            {work.detail.rooms.map((r) => <Image key={r.src} src={r.src} alt={r.alt} width={r.width} height={r.height} unoptimized loading="lazy" />)}
+          </div>
+        )}
       </div>
       <button type="button" className="co-next" onClick={onNext}>
         <span className="co-next-t"><em>Next</em><b>{next.title}</b></span>
@@ -103,6 +108,10 @@ const CSS = `
   .co-story header { position: sticky; top: 104px; }
   .co-story h2 { margin: 0; font-family: var(--font-poppins); font-weight: 400; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.045em !important; text-transform: none; color: var(--fg); }
   .co-story header p { margin: 18px 0 0; max-width: 34ch; font-family: var(--font-inter); font-size: 16px; line-height: 1.6; letter-spacing: -0.15px; color: var(--fg-secondary); }
+  .co-story:has(+ .co-rooms) { padding-bottom: 72px; }
+  .co-rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 120px; }
+  .co-rooms img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  @media (min-width: 641px) { .co-rooms img:only-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-fit: cover; } }
   .co-next { position: relative; display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: 72px; align-items: end; width: 100%; height: min(46vh, 420px); overflow: hidden; padding: 0 max(24px, calc((100vw - 1200px) / 2 + 24px)); border: 0; background: #17171a; color: #fff; text-align: left; cursor: pointer; letter-spacing: 0 !important; text-transform: none !important; }
   .co-next-t { align-self: center; display: grid; gap: 6px; }
   .co-next em { font-style: normal; font-family: var(--font-inter); font-weight: 400; font-size: 15px; color: rgba(255, 255, 255, 0.72); }
@@ -113,9 +122,12 @@ const CSS = `
     .co-bar, .co-in { padding-inline: 20px; }
     .co-story { grid-template-columns: minmax(0, 1fr); padding: 32px 0 72px; }
     .co-story header { position: static; }
+    .co-story:has(+ .co-rooms) { padding-bottom: 40px; }
+    .co-rooms { padding-bottom: 72px; }
     .co-hero { aspect-ratio: 4 / 3; }
     .co-next { grid-template-columns: minmax(0, 1fr); gap: 20px; height: auto; padding: 36px 20px 0; }
     .co-next-pic { height: 200px; transform: none; }
   }
+  @media (max-width: 640px) { .co-rooms { grid-template-columns: minmax(0, 1fr); } }
   @media (prefers-reduced-motion: reduce) { .co-next-pic { transition: none; } }
 `;

@@ -52,6 +52,7 @@ export type Detail = {
   brief: string;
   did: string;
   constraint?: string;
+  rooms?: { src: string; width: number; height: number; alt: string }[];
   gallery?: { src: string; width: number; height: number; alt: string; caption?: string; half?: boolean; film?: string }[];
   steps?: { title: string; lead?: string }[];
   decisions?: { title: string; body: string }[];

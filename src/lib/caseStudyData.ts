@@ -45,6 +45,8 @@ export type CaseStudy = {
     | { kind: "devices"; laptop: { src: string; alt: string }; phones: { src: string; alt: string }[] };
   // Still pictures of an app or product, shown with the work (for example the screens of a web app).
   stills?: { src: string; width: number; height: number; alt: string; caption: string }[];
+  // The work out in the world: a pair of room pictures, shown full width at the end of the story (made in Practice/portfolio-shots/rooms.py)
+  rooms?: { src: string; width: number; height: number; alt: string }[];
   // Pictures and one film shown inside the opened story, in order. `half` puts two side by side.
   gallery?: { src: string; width: number; height: number; alt: string; caption?: string; half?: boolean; film?: string }[];
   // One or two sentences that close the result, for projects without a written quote or video.
@@ -106,6 +108,10 @@ export const CASE_STUDY_DATA: CaseStudy[] = [
     outcome: "Live in four weeks, and run by DLP's own team.",
     closing: "The website went live in four weeks with a walkthrough video and a handover document, so DLP Africa's team, technical or not, can look after it themselves.",
     site: "https://dlp.africa/",
+    rooms: [
+      { src: "/projects/rooms/dlp-table.webp", width: 1360, height: 1020, alt: "The DLP Africa home page on a laptop, with a phone beside it, on a round wooden table next to a teal sofa" },
+      { src: "/projects/rooms/dlp-sofa.webp", width: 1360, height: 1020, alt: "The DLP Africa products page on a phone, left on a teal velvet sofa" },
+    ],
     hero: {
       kind: "devices",
       laptop: { src: "/projects/dlp/device/desktop-home.webp", alt: "The DLP Africa home page on a laptop, navigation bar included: phone, chat and payment systems built in Africa, for Africa" },
@@ -418,6 +424,9 @@ export const CASE_STUDY_DATA: CaseStudy[] = [
     extraMetrics: [{ value: 100, suffix: "+", label: "downloads in the first month" }],
     video: { src: "/davonte-wheeler.mp4", poster: "/davonte-wheeler-poster.jpg", by: "Davonte Wheeler", role: "CEO · BookedEZ LLC", length: "1:40" },
     outcome: "Within a month, the app was in people's hands and money was moving through it.",
+    rooms: [
+      { src: "/projects/rooms/bookedez-seat.webp", width: 1360, height: 1020, alt: "The Pending requests screen of BookedEZ on a phone, left on a red theatre seat" },
+    ],
     hero: { kind: "design", src: "/projects/design/bookedez.jpg", size: 2000, alt: "BookedEZ's dark-mode mobile app: profiles, membership tiers and the booking flow", panel: "#18181a" },
     shots: [],
     shotsTitle: "",
