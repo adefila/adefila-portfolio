@@ -29,9 +29,7 @@ export function Reveal({ children, delay = 0, id, className, now = false }: { ch
 }
 
 // A button or link whose label rolls up and is replaced by a second copy from below; the icon drifts a little. Nothing grows or throws a shadow.
-export function Btn({ href, label, icon, primary, download, external }: { href: string; label: string; icon: ReactNode; primary?: boolean; download?: boolean; external?: boolean }) {
-  const on = false; // the rolling label on hover is switched off for now
-  const spring = { type: "spring" as const, stiffness: 420, damping: 36 };
+export function Btn({ href, label, icon, primary, download, external }: { href: string; label: string; icon?: ReactNode; primary?: boolean; download?: boolean; external?: boolean }) {
   return (
     <motion.a
       href={href}
@@ -40,11 +38,12 @@ export function Btn({ href, label, icon, primary, download, external }: { href: 
       className={`pp-btn ${primary ? "btn-primary" : "pp-sec"}`}
       whileTap={{ scale: 0.98 }}
     >
+      {/* Two copies of the label: on hover the first rolls up and the second rolls in from below (pure CSS) */}
       <span className="pp-roll">
-        <motion.span animate={{ y: on ? "-110%" : "0%" }} transition={spring}>{label}</motion.span>
-        <motion.span className="pp-roll-b" aria-hidden="true" animate={{ y: on ? "0%" : "110%" }} transition={spring}>{label}</motion.span>
+        <span className="pp-roll-a">{label}</span>
+        <span className="pp-roll-b" aria-hidden="true">{label}</span>
       </span>
-      <motion.span className="pp-ico" animate={{ x: on ? 3 : 0 }} transition={spring}>{icon}</motion.span>
+      {icon && <span className="pp-ico">{icon}</span>}
     </motion.a>
   );
 }
@@ -196,16 +195,27 @@ export function IndexList({ rows }: { rows: Row[] }) {
 }
 
 export const PP_CSS = `
-  .pp-btn { display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 22px; font-family: var(--font-inter); font-weight: 600; font-size: 13px; line-height: 1; text-decoration: none; letter-spacing: 0.06em; }
-  .pp-sec { color: var(--fg); background: transparent; border: 0.8px solid var(--line); transition: border-color 0.3s ease; }
-  .pp-sec:hover, .pp-sec:focus-visible { border-color: var(--fg); }
-  .pp-roll { position: relative; display: inline-block; overflow: hidden; line-height: 1.25; }
-  .pp-roll-b { position: absolute; left: 0; top: 0; }
-  /* the icon sits in a fixed 20px box so every button gets the same weight and spacing (Carbon draws its glyph inside a 32 grid, so 16px looked small) */
+  .pp-btn { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 20px 12px 22px; font-family: var(--font-inter); font-weight: 600; font-size: 13px; line-height: 1; text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; }
+  /* The wipe: on the outlined button a solid fill slides in from the left */
+  .pp-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; transition: clip-path 0.55s cubic-bezier(0.65, 0, 0.35, 1); }
+  .pp-btn.pp-sec { color: var(--fg); background: transparent; border: 0.8px solid var(--line); transition: border-color 0.3s ease, color 0.3s ease; }
+  .pp-btn.pp-sec::before { background: var(--fg); clip-path: inset(0 100% 0 0); }
+  .pp-btn.pp-sec:hover, .pp-btn.pp-sec:focus-visible { border-color: var(--fg); color: var(--bg); }
+  .pp-btn.pp-sec:hover::before, .pp-btn.pp-sec:focus-visible::before { clip-path: inset(0 0 0 0); }
+  .pp-btn:focus-visible { outline: 2px solid var(--accent-purple); outline-offset: 3px; }
+  /* The roll */
+  .pp-roll { position: relative; display: inline-block; overflow: hidden; line-height: 1.2; }
+  .pp-roll-a, .pp-roll-b { display: block; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .pp-roll-b { position: absolute; left: 0; top: 0; transform: translateY(120%); }
+  .pp-btn:hover .pp-roll-a, .pp-btn:focus-visible .pp-roll-a { transform: translateY(-120%); }
+  .pp-btn:hover .pp-roll-b, .pp-btn:focus-visible .pp-roll-b { transform: translateY(0); }
   .pp-ico { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: none; }
   .pp-ico svg { width: 20px; height: 20px; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
   .pp-btn:hover .pp-ico svg, .pp-btn:focus-visible .pp-ico svg { transform: translateX(2px); }
   .pp-btn[download]:hover .pp-ico svg, .pp-btn[download]:focus-visible .pp-ico svg { transform: translateY(2px); }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-btn::before, .pp-roll-a, .pp-roll-b, .pp-ico svg { transition: none; }
+  }
 
   .pp-list { list-style: none; margin: 0; padding: 0; }
   .pp-list li { position: relative; }

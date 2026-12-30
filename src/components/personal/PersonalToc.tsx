@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 const ITEMS: { id: string; label: string }[] = [
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
+  { id: "code", label: "Code" },
   { id: "more-about", label: "About" },
   { id: "contact", label: "Contact" },
 ];

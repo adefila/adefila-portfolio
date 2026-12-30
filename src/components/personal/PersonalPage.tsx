@@ -1,14 +1,15 @@
 "use client";
 import { motion } from "framer-motion";
 import Gallery from "@/components/personal/Gallery";
-import { ArrowUpRight, Download, Email } from "@carbon/icons-react";
-import { CopyEmail, LocalTime, MICRO_CSS } from "./Micro";
+import { ArrowUpRight } from "@carbon/icons-react";
+import { CopyEmail, MICRO_CSS } from "./Micro";
 import Toolkit from "@/components/personal/Toolkit";
 import { ROLES } from "@/components/personal/Experience";
 import { Btn, IndexList, PP_CSS, Reveal } from "@/components/personal/ui";
 import type { Detail, Row } from "@/components/personal/ui";
 import FeaturedWork from "@/components/personal/FeaturedWork";
 import type { Work } from "@/components/personal/FeaturedWork";
+import Contributions from "@/components/personal/Contributions";
 import { CASE_STUDIES } from "@/lib/caseStudies";
 import { BOOKING_URL } from "@/lib/booking";
 import { CASE_STUDY_DATA } from "@/lib/caseStudyData";
@@ -121,8 +122,8 @@ const CSS = `
   .pp h1 { font-family: var(--font-poppins); font-weight: 400; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.08; letter-spacing: -0.035em !important; color: var(--fg); }
   .pp-intro { margin-top: 16px; font-family: var(--font-inter); font-size: 17px; line-height: 1.65; letter-spacing: -0.15px; color: var(--fg-secondary); }
   .pp-intro .pp-link { white-space: nowrap; }
-  .pp-link { color: var(--fg); text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 100% 1px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 1px; transition: background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s ease; }
-  .pp-link:hover { background-size: 0% 1px; background-position: 100% 100%; color: var(--accent-purple); }
+  .pp-link { color: var(--fg); text-decoration: none; transition: color 0.3s ease; }
+  .pp-link:hover { color: var(--accent-purple); }
   .pp-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
   .pp-block { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; margin-top: 64px; scroll-margin-top: 90px; align-items: baseline; }
@@ -178,6 +179,7 @@ export default function PersonalPage() {
   const expRows: Row[] = ROLES.map((r) => ({ key: `${r.org}-${r.when}`, title: r.role, note: r.org, right: years(r.when), line: r.points[0] }));
   const contactRows: Row[] = [
     { key: "mail", title: "Email", note: "hello@adefilasamuel.com", href: "mailto:hello@adefilasamuel.com" },
+    { key: "gh", title: "GitHub", note: "adefila", href: "https://github.com/adefila", external: true },
     { key: "li", title: "LinkedIn", note: "adefila-samuel", href: "https://www.linkedin.com/in/adefila-samuel-144448201/", external: true },
     { key: "up", title: "Upwork", note: "Top Rated", href: UPWORK, external: true },
     { key: "call", title: "Call", note: "Book a free discovery call", href: BOOKING_URL, external: true },
@@ -199,8 +201,8 @@ export default function PersonalPage() {
         </Reveal>
         <Reveal now delay={0.16}>
           <div className="pp-cta">
-            <Btn primary download href="/samuel-adefila-cv.pdf" label="Download CV" icon={<Download size={16} />} />
-            <Btn href="mailto:hello@adefilasamuel.com" label="Email me" icon={<Email size={16} />} />
+            <Btn primary download href="/samuel-adefila-cv.pdf" label="Download CV" />
+            <Btn href="mailto:hello@adefilasamuel.com" label="Email me" />
           </div>
         </Reveal>
 
@@ -214,6 +216,13 @@ export default function PersonalPage() {
         <Reveal id="experience" className="pp-block">
           <p className="pp-label">Experience</p>
           <IndexList rows={expRows} />
+        </Reveal>
+
+        <Reveal id="code" className="pp-block">
+          <p className="pp-label">Code</p>
+          <div>
+            <Contributions />
+          </div>
         </Reveal>
 
         <Reveal id="testimonials" className="pp-block">
@@ -292,7 +301,6 @@ export default function PersonalPage() {
           <Reveal>
             <p className="pp-strip-h">Open to roles.</p>
             <p className="pp-strip-p">Remote, or relocating with visa sponsorship. Send me the role and I&rsquo;ll reply within 24 hours.</p>
-            <LocalTime />
           </Reveal>
           <Reveal delay={0.08}>
             <ul className="pp-strip-list">
