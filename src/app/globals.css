@@ -1821,7 +1821,8 @@ html[data-site="personal"] main { max-width: none !important; border-left: 0 !im
 /* The business-site section rules (120px of padding, deferred rendering) must not reach the personal blocks that share the same ids */
 html[data-site="personal"] #toolkit, html[data-site="personal"] #process, html[data-site="personal"] #work, html[data-site="personal"] #experience, html[data-site="personal"] #testimonials {
   padding-top: 0 !important; padding-bottom: 0 !important; content-visibility: visible !important; contain-intrinsic-size: none !important; }
-html[data-site="personal"] #contact { padding: 64px 20px 28px !important; content-visibility: visible !important; contain-intrinsic-size: none !important; }
+html[data-site="personal"] #contact { padding: 64px max(24px, calc((100vw - 1200px) / 2 + 24px)) 28px !important; content-visibility: visible !important; contain-intrinsic-size: none !important; }
+@media (max-width: 760px) { html[data-site="personal"] #contact { padding-left: 16px !important; padding-right: 16px !important; } }
 
 /* Business hero, laid out like a studio site: a small meta line, a very large headline, a text and buttons row, a wide picture, and a strip of numbers */
 .hero-meta { display: flex; justify-content: space-between; gap: 16px; font-family: var(--font-inter); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); }
