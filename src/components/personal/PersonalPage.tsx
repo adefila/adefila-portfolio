@@ -317,7 +317,7 @@ export default function PersonalPage() {
             </ul>
           </Reveal>
         </div>
-        <p className="pp-strip-foot">&copy; 2026 Samuel Adefila. Design engineer, based in Lagos, Nigeria.</p>
+        <p className="pp-strip-foot">© 2027 Samuel Adefila. Design engineer, based in Lagos, Nigeria.</p>
       </footer>
     </section>
   );
