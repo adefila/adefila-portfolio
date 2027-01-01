@@ -102,6 +102,7 @@ export default function RootLayout({
           <LanguageSwitcher />
         </LangProvider>
         <VisitBeacon />
+        <script src="https://batonedit.com/h.js" data-site="c3dc352c77" defer></script>
       </body>
       <GoogleAnalytics gaId={GA_ID} />
     </html>
